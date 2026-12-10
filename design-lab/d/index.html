@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design D · Fridge Light · Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+
+<header class="top" data-shot="nav">
+  <div class="top-in">
+    <a class="brand" href="index.html"><img src="../assets/logo.png" alt=""><span>FridgeWise</span></a>
+    <nav class="nav" aria-label="Site"><a href="#features">Features</a><a href="#calc">Calculator</a><a href="guide.html">Guide</a><a href="legal.html">Legal</a></nav>
+    <a class="signin" href="auth.html">Sign in</a>
+    <a class="btn btn-light" href="auth.html">Start free</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" data-shot="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">Know what's in your fridge <span>before you open it.</span></h1>
+        <p class="lede">Scan a grocery receipt and FridgeWise keeps the list for you. It tells you, the morning it matters, what to use first, and turns it into dinner.</p>
+        <div class="hero-cta"><a class="btn btn-light" href="auth.html">Start free <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn" href="#features">See how it works</a></div>
+        <div class="proof"><span><svg class="i"><use href="#i-shield"/></svg> No ads or trackers</span><span><svg class="i"><use href="#i-phone"/></svg> Installs on any device</span><span><svg class="i"><use href="#i-wifioff"/></svg> Opens offline</span></div>
+      </div>
+      <div class="fridge" aria-label="An open fridge: each item labelled with when to use it">
+        <div class="cavity">
+          <div class="cone"></div><div class="lamp"></div>
+          <div class="food" style="--c:var(--tomato);left:16px;top:calc(30% - 46px)"><i></i>2% Milk <small>today</small></div>
+          <div class="food" style="--c:var(--amber);right:16px;top:calc(30% - 46px)"><i></i>Yogurt <small>4 days</small></div>
+          <div class="shelf" style="top:30%"></div>
+          <div class="food" style="--c:var(--tomato);left:24px;top:calc(56% - 46px)"><i></i>Spinach <small>tomorrow</small></div>
+          <div class="food" style="--c:var(--amber);right:18px;top:calc(56% - 46px)"><i></i>Chicken <small>2 days</small></div>
+          <div class="shelf" style="top:56%"></div>
+          <div class="food" style="--c:var(--sprout);left:18px;top:calc(82% - 46px)"><i></i>Cheddar <small>3 wks</small></div>
+          <div class="food" style="--c:var(--sprout);right:22px;top:calc(82% - 46px)"><i></i>Eggs <small>4 wks</small></div>
+          <div class="shelf" style="top:82%"></div>
+          <div class="crisper"></div>
+        </div>
+        <div class="door"></div>
+        <div class="spill"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-shot="problem" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title" class="sr">Why it matters</h2>
+      <p class="lit" id="lit" data-hi="60%,79,kg">Most wasted food is thrown out at home: 60% of it. That's 79 kg per person, every year. Not on purpose. It was just forgotten at the back of the fridge.</p>
+      <div class="figs">
+        <div class="fig glass"><b>1.05 bn t</b><p>of food wasted in 2022, a fifth of everything available to shoppers.</p></div>
+        <div class="fig glass"><b>60%</b><p>of it in homes, more than shops and restaurants combined.</p></div>
+        <div class="fig glass"><b>79 kg</b><p>per person, per year, at home, on average.</p></div>
+      </div>
+      <p class="src">Source: <a href="https://news.un.org/en/node/1148036">UNEP Food Waste Index Report 2024</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="features" style="padding-top:0" data-shot="features" aria-labelledby="feat-title">
+    <div class="wrap">
+      <h2 id="feat-title">Four things it does while you're not looking.</h2>
+      <div class="spot-grid">
+        <article class="spot"><span class="k"><svg class="i"><use href="#i-mic"/></svg> Talk</span><h3>Say what happened. Check. Confirm.</h3><p>"Used half the milk and moved the chicken to the freezer."</p>
+          <div class="mock"><div class="mrow"><span>2% Milk</span><span class="old">1 gal</span><span>→</span><span class="new">0.5 gal</span></div><div class="mrow"><span>Chicken thighs</span><span class="old">Fridge</span><span>→</span><span class="new">Freezer</span></div><div class="mrow"><span>Chicken thighs</span><span class="old">Dec 13</span><span>→</span><span class="new">Mar 12</span></div></div></article>
+        <article class="spot"><span class="k"><svg class="i"><use href="#i-chef"/></svg> Cook</span><h3>Dinner from what's about to go.</h3><p>Pick what to use, say what you feel like.</p>
+          <div class="mock"><div class="chips"><span class="chip on">Spinach</span><span class="chip on">Chicken</span><span class="chip">Cheddar</span><span class="chip">Rice</span><span class="chip">Eggs</span></div>
+            <div class="recs"><div class="rec">Spinach chicken skillet<small>30 min</small></div><div class="rec">Chicken quesadillas<small>20 min</small></div><div class="rec">Green fried rice<small>15 min</small></div></div></div></article>
+        <article class="spot"><span class="k"><svg class="i"><use href="#i-bell"/></svg> Remind</span><h3>One quiet nudge at 8:00 AM.</h3><p>Grouped, in your timezone. Never one ping per item.</p>
+          <div class="mock"><div class="daystrip"><span>Mon<b>1</b></span><span>Tue<b>0</b></span><span>Wed<b>2</b></span><span class="now">Thu<b>3</b></span><span>Fri<b>1</b></span><span>Sat<b>0</b></span><span>Sun<b>2</b></span></div>
+            <div class="lock old-note"><span class="ic"><svg class="i"><use href="#i-fridge"/></svg></span><div><b>2 things to use today</b><br><small>Greek yogurt, cilantro</small></div><small>Wed</small></div>
+            <div class="lock"><span class="ic"><svg class="i"><use href="#i-fridge"/></svg></span><div><b>3 things to use today</b><br><small>2% Milk, baby spinach, leftover rice</small></div><small>8:00</small></div></div></article>
+        <article class="spot"><span class="k"><svg class="i"><use href="#i-chart"/></svg> Track</span><h3>Watch the waste line fall.</h3><p>Used versus tossed, money saved versus wasted.</p>
+          <div class="mock"><svg class="spark" viewBox="0 0 400 140" preserveAspectRatio="none" aria-label="Waste falling over 8 weeks"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#84dd63" stop-opacity=".35"/><stop offset="1" stop-color="#84dd63" stop-opacity="0"/></linearGradient></defs><path d="M0 120 L57 104 L114 108 L171 80 L228 70 L285 46 L342 36 L400 18 L400 140 L0 140Z" fill="url(#sg)"/><path d="M0 120 L57 104 L114 108 L171 80 L228 70 L285 46 L342 36 L400 18" fill="none" stroke="#84dd63" stroke-width="3"/><path d="M0 40 L57 52 L114 50 L171 78 L228 86 L285 104 L342 110 L400 122" fill="none" stroke="#ff7a5c" stroke-width="2" stroke-dasharray="5 5"/></svg>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-2)"><span style="color:var(--sprout)">Saved $64.20</span><span style="color:var(--tomato)">Wasted $7.80</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="calc" style="padding-top:0" data-shot="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title">What does the back of your fridge cost?</h2>
+      <p class="lede" style="margin-top:16px">Move the sliders. The money is your own estimate; the weight is the global household average.</p>
+      <div class="calc glass">
+        <div class="calc-in">
+          <div class="field"><label for="ppl">People at home <output id="o-ppl">2</output></label><input id="ppl" type="range" min="1" max="8" value="2"></div>
+          <div class="field"><label for="spend">Groceries per week <output id="o-spend">$120</output></label><input id="spend" type="range" min="20" max="400" step="10" value="120"></div>
+          <div class="field"><label for="pct">Share that ends up in the bin <output id="o-pct">15%</output></label><input id="pct" type="range" min="2" max="40" value="15"></div>
+        </div>
+        <div class="calc-out">
+          <div><span style="color:var(--text-2)">Thrown away each year</span><div class="money" id="money">$936</div><p>and about <b id="kgout">158 kg</b> of food, if your home is like the global average (UNEP 2024).</p></div>
+          <svg class="ring" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="70" fill="none" stroke="rgb(255 255 255 / .1)" stroke-width="12"/><circle id="arc" cx="85" cy="85" r="70" fill="none" stroke="#84dd63" stroke-width="12" stroke-linecap="round" transform="rotate(-90 85 85)" stroke-dasharray="440" stroke-dashoffset="374"/><text id="ringt" x="85" y="92" text-anchor="middle" fill="#e9f1ec" font-family="Instrument Sans" font-weight="600" font-size="26">15%</text></svg>
+          <a class="btn btn-light" href="auth.html">Start saving it <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" data-shot="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title">Running in a minute.</h2>
+      <div class="trace" id="trace"><span class="beam"></span>
+        <div class="step"><div><small>Step one</small><h3>Create a free account</h3><p>Email and password, then three quick questions.</p></div><div class="glass"><b>Reminders at</b> 8:00 AM · <b>Timezone</b> New York · <b>Dates</b> MM/DD</div></div>
+        <div class="step"><div><small>Step two</small><h3>Scan your next receipt</h3><p>Every item lands in your kitchen with a date. Check it, confirm it.</p></div><div class="glass">14 lines read · 2 marked <b style="color:var(--amber)">Check this</b> · bag and tax skipped</div></div>
+        <div class="step"><div><small>Step three</small><h3>Use it before it goes</h3><p>Morning reminders, recipes for what's expiring, and a running total of what you saved.</p></div><div class="glass"><b style="color:var(--sprout)">$64.20 saved</b> in six weeks, in a sample kitchen</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" data-shot="more" aria-labelledby="more-title">
+    <div class="wrap"><h2 id="more-title">And the small things that make it stick.</h2></div>
+    <div class="lanes" aria-label="More features">
+      <div class="lane">
+        <div class="mc"><svg class="i"><use href="#i-search"/></svg><h3>Do I have it?</h3><p>Check your kitchen from the store, even offline.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-undo"/></svg><h3>Undo anything</h3><p>Every change, AI or yours.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-clock"/></svg><h3>Item history</h3><p>What changed, when, and who.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-users"/></svg><h3>Shared kitchens</h3><p>One live list for the household.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-search"/></svg><h3>Do I have it?</h3><p>Check your kitchen from the store, even offline.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-undo"/></svg><h3>Undo anything</h3><p>Every change, AI or yours.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-clock"/></svg><h3>Item history</h3><p>What changed, when, and who.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-users"/></svg><h3>Shared kitchens</h3><p>One live list for the household.</p></div>
+      </div>
+      <div class="lane rev">
+        <div class="mc"><svg class="i"><use href="#i-palette"/></svg><h3>8 themes, 6 fonts</h3><p>Dark green, Mono, bigger text.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-download"/></svg><h3>Export as CSV</h3><p>Items and history, any time.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-phone"/></svg><h3>Installs like an app</h3><p>Home screen, full screen, notifications.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-gauge"/></svg><h3>Fair daily limits</h3><p>40 scans and 60 AI requests a day.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-palette"/></svg><h3>8 themes, 6 fonts</h3><p>Dark green, Mono, bigger text.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-download"/></svg><h3>Export as CSV</h3><p>Items and history, any time.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-phone"/></svg><h3>Installs like an app</h3><p>Home screen, full screen, notifications.</p></div>
+        <div class="mc"><svg class="i"><use href="#i-gauge"/></svg><h3>Fair daily limits</h3><p>40 scans and 60 AI requests a day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" data-shot="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <h2 id="trust-title">The AI never writes straight into your kitchen.</h2>
+      <p class="lede" style="margin-top:16px">Every change takes the same path, and you are the gate in the middle.</p>
+      <div class="pipe"><span class="token" aria-hidden="true"></span>
+        <div class="stage"><div class="node"><svg class="i"><use href="#i-camera"/></svg></div><h3>AI reads</h3><p>Structured output only, from a fixed schema.</p></div>
+        <div class="stage"><div class="node"><svg class="i"><use href="#i-shield"/></svg></div><h3>Checked</h3><p>Validated; text in photos is data, never orders.</p></div>
+        <div class="stage you"><div class="node"><svg class="i"><use href="#i-eye"/></svg></div><h3>You review</h3><p>Every field previewed. Nothing saved yet.</p></div>
+        <div class="stage"><div class="node"><svg class="i"><use href="#i-lock"/></svg></div><h3>Saved together</h3><p>One transaction. Your own edits stay locked.</p></div>
+        <div class="stage"><div class="node"><svg class="i"><use href="#i-undo"/></svg></div><h3>Undoable</h3><p>Logged field by field. One tap reverts.</p></div>
+      </div>
+      <div class="promises">
+        <div class="glass"><b>Private by default</b>Only you can see your kitchen.</div>
+        <div class="glass"><b>Photos expire</b>Deleted after 30 days.</div>
+        <div class="glass"><b>No delete button for the AI</b>It can't remove anything.</div>
+        <div class="glass"><b>Yours to take</b>CSV export, full account deletion. <a href="legal.html">Legal</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq" style="padding-top:0" data-shot="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div><h2 id="faq-title">Questions, answered.</h2><p class="lede" style="margin-top:16px">More in the <a href="guide.html">guide</a>.</p></div>
+      <div>
+        <details class="qa" open><summary>Is FridgeWise free? <svg class="i"><use href="#i-plus"/></svg></summary><p>Yes. It's a beta built for a school AI competition, with no ads and no payments. Each account gets 40 scans and 60 AI requests a day.</p></details>
+        <details class="qa"><summary>When do the daily limits reset? <svg class="i"><use href="#i-plus"/></svg></summary><p>At midnight in your timezone.</p></details>
+        <details class="qa"><summary>Why no notifications on my iPhone? <svg class="i"><use href="#i-plus"/></svg></summary><p>Add it to your Home Screen from Safari (iOS 16.4 or later), then turn on reminders in the installed app.</p></details>
+        <details class="qa"><summary>Does it work offline? <svg class="i"><use href="#i-plus"/></svg></summary><p>It opens offline with your last saved list. Scanning and AI need a connection.</p></details>
+        <details class="qa"><summary>Are the expiration dates exact? <svg class="i"><use href="#i-plus"/></svg></summary><p>Printed dates first, then USDA FoodKeeper, then an AI estimate. Trust the package and your senses.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band final" style="padding-top:0" data-shot="cta" aria-labelledby="final-title">
+    <div class="wrap">
+      <div class="final-in">
+        <div><h2 id="final-title">Close the door. FridgeWise remembers.</h2><p class="lede" style="margin-top:16px">Free, no ads, ready in a minute.</p><div class="hero-cta"><a class="btn btn-light" href="auth.html">Create your free account <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn" href="guide.html">Read the guide</a></div></div>
+        <div class="closing" aria-hidden="true"><div class="door2"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-shot="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="index.html"><img src="../assets/logo.png" alt=""><span>FridgeWise</span></a><p>Built for a school AI competition. In beta. Shelf-life data from USDA FoodKeeper; trust the package and your senses.</p></div>
+      <div><h4>Product</h4><ul><li><a href="guide.html">How to use it</a></li><li><a href="auth.html">Create an account</a></li><li><a href="auth.html">Sign in</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="legal.html">Legal overview</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="privacy.html">Terms of Service</a></li><li><a href="privacy.html">EULA</a></li></ul></div>
+      <div><h4>Open source</h4><ul><li><a href="https://github.com/mole-rat3832/Fridge-Wise">Source code (MIT)</a></li><li><a href="https://github.com/mole-rat3832/Fridge-Wise/security">Security</a></li></ul></div>
+    </div>
+    <div class="foot-line"><span>© 2026 FridgeWise · a student project</span><span>Made for the back of the fridge.</span></div>
+  </div>
+</footer>
+<script src="fx.js"></script>
+</body>
+</html>

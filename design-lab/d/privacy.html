@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design D · Fridge Light · Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><img src="../assets/logo.png" alt=""><span>FridgeWise</span></a>
+    <nav class="nav" aria-label="Site"><a href="index.html#features">Features</a><a href="index.html#calc">Calculator</a><a href="guide.html">Guide</a><a href="legal.html">Legal</a></nav>
+    <a class="signin" href="auth.html">Sign in</a>
+    <a class="btn btn-light" href="auth.html">Start free</a>
+  </div>
+</header>
+<main data-shot="page">
+  <section class="page-head"><div class="wrap"><span class="kicker">Legal</span><h1>Privacy Policy</h1><p class="lede">Effective and last updated October 24, 2026.</p></div></section>
+  <div class="wrap page-body doc-grid">
+    <nav class="toc" aria-label="On this page"><a href="#s0" aria-current="true">Who we are</a><a href="#s1">What we collect</a><a href="#s2">How the AI is used</a><a href="#s3">How long we keep it</a><a href="#s4">Your choices</a><a class="back" href="legal.html">All legal pages</a></nav>
+    <div class="reading">
+      <div class="short glass"><h2>The short version</h2><ul><li><svg class="i"><use href="#i-check"/></svg>Only you can see your kitchen.</li><li><svg class="i"><use href="#i-check"/></svg>Photos are deleted after 30 days.</li><li><svg class="i"><use href="#i-check"/></svg>No ads, no trackers, nothing sold.</li><li><svg class="i"><use href="#i-check"/></svg>Export or delete everything from Settings.</li></ul></div>
+      <section id="s0"><h2>Who we are</h2><p>FridgeWise is a student project built for a school AI competition, open source under the MIT licence. Questions go through GitHub issues; ask for a private channel if you need one.</p></section>
+      <section id="s1"><h2>What we collect</h2><ul><li><strong>Account:</strong> name, email, password (hashed by Supabase Auth).</li><li><strong>Kitchen:</strong> items, quantities, dates, prices and history.</li><li><strong>Scans:</strong> receipt and label photos, compressed in your browser.</li><li><strong>Settings:</strong> timezone, reminder time, date format, appearance.</li></ul></section>
+      <section id="s2"><h2>How the AI is used</h2><p>Scans, commands and recipe requests go from our server to <strong>Google Gemini</strong>, never from your browser. Text in photos is treated as data, not instructions.</p></section>
+      <section id="s3"><h2>How long we keep it</h2><p>Photos <strong>30 days</strong>, recipe ideas <strong>14 days</strong>, usage counts <strong>35 days</strong>. Everything else until you delete it.</p></section>
+      <section id="s4"><h2>Your choices</h2><ul><li>Export your items and history as CSV from Settings.</li><li>Delete your account, and everything with it, from Settings.</li><li>Signing out clears the copy kept for offline use.</li></ul></section>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="index.html"><img src="../assets/logo.png" alt=""><span>FridgeWise</span></a><p>Built for a school AI competition. In beta. Shelf-life data from USDA FoodKeeper; trust the package and your senses.</p></div>
+      <div><h4>Product</h4><ul><li><a href="guide.html">How to use it</a></li><li><a href="auth.html">Create an account</a></li><li><a href="auth.html">Sign in</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="legal.html">Legal overview</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="privacy.html">Terms of Service</a></li><li><a href="privacy.html">EULA</a></li></ul></div>
+      <div><h4>Open source</h4><ul><li><a href="https://github.com/mole-rat3832/Fridge-Wise">Source code (MIT)</a></li><li><a href="https://github.com/mole-rat3832/Fridge-Wise/security">Security</a></li></ul></div>
+    </div>
+    <div class="foot-line"><span>© 2026 FridgeWise · a student project</span><span>Made for the back of the fridge.</span></div>
+  </div>
+</footer>
+</body>
+</html>

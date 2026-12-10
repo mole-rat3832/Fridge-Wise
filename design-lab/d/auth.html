@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design D · Fridge Light · Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+
+<main class="auth" data-shot="page">
+  <div class="auth-side">
+    <a class="brand" href="index.html"><img src="../assets/logo.png" alt=""><span>FridgeWise</span></a>
+    <div><h1>The light's on. Come in.</h1><p class="lede">One minute to set up. Free, no ads, no card.</p></div>
+    <div class="auth-list">
+      <div class="glass"><svg class="i"><use href="#i-camera"/></svg>40 receipt scans a day</div>
+      <div class="glass"><svg class="i"><use href="#i-bell"/></svg>One reminder at 8:00 AM, your time</div>
+      <div class="glass"><svg class="i"><use href="#i-undo"/></svg>Undo anything, AI or yours</div>
+    </div>
+  </div>
+  <div class="auth-main">
+    <div class="auth-card glass">
+      <div class="seg"><a href="#" aria-current="page">Create account</a><a href="#">Sign in</a></div>
+      <form class="form" onsubmit="return false">
+        <label>Your name<input value="Sam Rivera"></label>
+        <label>Email<input type="email" value="sam@example.com"></label>
+        <label>Password<input type="password" value="correct-horse"></label>
+        <div class="ts"><i><svg class="i"><use href="#i-check"/></svg></i> Verified you're human <small>Cloudflare<br>Turnstile</small></div>
+        <button class="btn btn-light">Create my kitchen <svg class="i"><use href="#i-arrow"/></svg></button>
+        <p class="fine">By signing up you accept the <a href="privacy.html">Terms</a>, <a href="privacy.html">Privacy Policy</a> and <a href="privacy.html">EULA</a>. <a href="#">Forgot password?</a></p>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="fx.js"></script>
+</body>
+</html>

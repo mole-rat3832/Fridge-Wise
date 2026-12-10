@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design A · Fridge Door · Sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Fredoka:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+<main class="auth" data-shot="page">
+  <div class="auth-door">
+    <div class="door">
+      <a class="brand" href="index.html"><span class="brand-mark"><span class="brand-dot"></span></span>FridgeWise <span class="beta">beta!</span></a>
+      <div class="board" id="board" aria-hidden="true" data-phrase="HELLO|THERE"></div>
+      <div class="note" style="position:relative;--r:-3deg;width:300px">
+        <span class="magnet" style="--c:var(--tomato);left:44%;top:-14px"></span>
+        what you get
+        <small>A kitchen list that fills itself from receipts, a morning nudge before food turns, and recipes for what is left. Free, no ads.</small>
+      </div>
+    </div>
+  </div>
+  <div class="auth-side">
+    <span class="crumb">a minute, tops</span>
+    <h1>Make your kitchen account.</h1>
+    <div class="tabs" role="tablist"><a href="#" aria-current="page">Create account</a><a href="#">Sign in</a></div>
+    <form class="form" onsubmit="return false">
+      <label>Your name<input autocomplete="name" value="Sam Rivera"></label>
+      <label>Email<input type="email" autocomplete="email" value="sam@example.com"></label>
+      <label>Password<input type="password" autocomplete="new-password" value="correct-horse"><span class="hintline">At least 8 characters.</span></label>
+      <div class="captcha"><span class="box"><svg class="i"><use href="#i-check"/></svg></span> Success! <small>Cloudflare<br>Turnstile</small></div>
+      <button class="btn btn-ink" style="justify-content:center">Create my account <svg class="i"><use href="#i-arrow"/></svg></button>
+      <p class="fine">By creating an account you accept the <a href="privacy.html">Terms of Service</a>, <a href="privacy.html">Privacy Policy</a> and <a href="privacy.html">EULA</a>.</p>
+      <p class="fine">Already have one? <a href="#">Sign in</a> · <a href="#">Forgot password?</a></p>
+    </form>
+  </div>
+</main>
+<script src="fx.js"></script>
+</body>
+</html>

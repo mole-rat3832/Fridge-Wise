@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design B · Cold Chain · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;600;700;800&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+<div class="app" data-shot="page">
+  <aside class="app-side">
+    <a class="brand" href="index.html" style="gap:12px;font-weight:600;text-decoration:none"><span class="brand-mark"></span>FridgeWise <span class="temp">3.2°C</span></a>
+    <select aria-label="Kitchen"><option>Rivera home · 3 people</option></select>
+    <nav aria-label="App"><a href="#" aria-current="page"><svg class="i"><use href="#i-fridge"/></svg>Kitchen</a><a href="#"><svg class="i"><use href="#i-camera"/></svg>Scan</a><a href="#"><svg class="i"><use href="#i-plus"/></svg>Add item</a><a href="#"><svg class="i"><use href="#i-chef"/></svg>Recipes</a><a href="#"><svg class="i"><use href="#i-search"/></svg>Do I have it?</a><a href="#"><svg class="i"><use href="#i-chart"/></svg>Stats</a><a href="#"><svg class="i"><use href="#i-users"/></svg>Households</a><a href="#"><svg class="i"><use href="#i-sliders"/></svg>Settings</a></nav>
+    <div class="meters"><div style="font-size:14px"><b>Sam Rivera</b><br><span class="mono" style="color:var(--ink-2)">sam@example.com</span></div>
+      <div class="mtr"><div><span>scans</span><span>34/40</span></div><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      <div class="mtr"><div><span>ai requests</span><span>51/60</span></div><div class="cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+      <span class="mono" style="color:var(--ink-2)">resets 12:00 AM EST · in 15 h</span></div>
+  </aside>
+  <main class="app-main">
+    <div class="app-top"><h1>Kitchen</h1><div style="display:flex;gap:8px"><a class="btn" href="#"><svg class="i"><use href="#i-plus"/></svg> Add</a><a class="btn btn-ink" href="#"><svg class="i"><use href="#i-camera"/></svg> Scan receipt</a></div></div>
+    <div class="app-cmd"><svg class="i"><use href="#i-mic"/></svg> › used half the milk<span class="caret"></span><span class="btn">Preview <kbd>↵</kbd></span></div>
+    <div class="board3">
+      <section class="bin"><header><b><i style="--c:var(--tomato)"></i>Use today</b><span>3</span></header><ul><li><b>2% Milk</b><span>1 gal</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Leftover rice</b><span>2 cups</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Baby spinach</b><span>5 oz</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li></ul></section>
+      <section class="bin"><header><b><i style="--c:var(--amber)"></i>Use soon</b><span>4</span></header><ul><li><b>Chicken thighs</b><span>2 d</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Strawberries</b><span>2 d</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Sourdough</b><span>3 d</span><span>pantry</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Greek yogurt</b><span>4 d</span><span>opened</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li></ul></section>
+      <section class="bin"><header><b><i style="--c:var(--sprout)"></i>Fresh</b><span>9</span></header><ul><li><b>Sharp cheddar</b><span>3 w</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Eggs</b><span>4 w</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Carrots</b><span>3 w</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Frozen peas</b><span>6 mo</span><span>freezer</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li><li><b>Butter</b><span>2 mo</span><span>fridge</span><button aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button></li></ul></section>
+    </div>
+    <div class="app-stats"><div><b>$64.20</b><span>saved, last 6 weeks</span></div><div><b>$7.80</b><span>wasted, last 6 weeks</span></div><div><b>89%</b><span>used before expiry</span></div><div><b>16</b><span>items in kitchen</span></div></div>
+  </main>
+</div>
+<script src="fx.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design B · Cold Chain · Sign up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;600;700;800&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+<main class="auth" data-shot="page">
+  <div class="auth-l">
+    <a class="brand" href="index.html" style="display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none"><span class="brand-mark"></span>FridgeWise <span class="temp">3.2°C</span></a>
+    <div>
+      <span class="status"><b></b> Free beta · no card, no ads</span>
+      <h1>Create your account.</h1>
+      <div class="seg"><a href="#" aria-current="page">Create account</a><a href="#">Sign in</a></div>
+      <form class="form" onsubmit="return false">
+        <label>name<input autocomplete="name" value="Sam Rivera"></label>
+        <label>email<input type="email" value="sam@example.com"></label>
+        <label>password<input type="password" value="correct-horse"></label>
+        <div class="ts"><i><svg class="i"><use href="#i-check"/></svg></i> Verified human <small>Cloudflare<br>Turnstile</small></div>
+        <button class="btn btn-ink">Create account <svg class="i"><use href="#i-arrow"/></svg></button>
+      </form>
+      <p class="fine">Creating an account accepts the <a href="privacy.html">Terms</a>, <a href="privacy.html">Privacy Policy</a> and <a href="privacy.html">EULA</a>. Have an account? <a href="#">Sign in</a>. <a href="#">Forgot password?</a></p>
+    </div>
+  </div>
+  <aside class="auth-r">
+    <span class="mono" style="color:rgb(203 255 77 / .75)">after you press create</span>
+    <div class="lcdbig">00:59</div>
+    <ul class="tl"><li><span>0:00</span>Confirm your email</li><li><span>0:10</span>Three questions: timezone, reminder time, date format</li><li><span>0:30</span>Scan your first receipt, or add one item by hand</li><li><span>0:59</span>Your kitchen, sorted by what to use first</li></ul>
+  </aside>
+</main>
+<script src="fx.js"></script>
+</body>
+</html>

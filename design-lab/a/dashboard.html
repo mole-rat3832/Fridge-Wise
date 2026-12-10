@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FridgeWise · Design A · Fridge Door · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Fredoka:wght@500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="../shared/icons.js"></script>
+<div class="app" data-shot="page">
+  <aside class="side">
+    <a class="brand" href="index.html"><span class="brand-mark"><span class="brand-dot"></span></span>FridgeWise <span class="beta">beta!</span></a>
+    <div class="kpick">Rivera home <svg class="i"><use href="#i-down"/></svg></div>
+    <nav aria-label="App">
+      <a href="#" aria-current="page"><svg class="i"><use href="#i-fridge"/></svg> Kitchen</a>
+      <a href="#"><svg class="i"><use href="#i-camera"/></svg> Scan</a>
+      <a href="#"><svg class="i"><use href="#i-plus"/></svg> Add item</a>
+      <a href="#"><svg class="i"><use href="#i-chef"/></svg> Recipes</a>
+      <a href="#"><svg class="i"><use href="#i-search"/></svg> Do I have it?</a>
+      <a href="#"><svg class="i"><use href="#i-chart"/></svg> Stats</a>
+      <a href="#"><svg class="i"><use href="#i-users"/></svg> Households</a>
+      <a href="#"><svg class="i"><use href="#i-sliders"/></svg> Settings</a>
+    </nav>
+    <div class="meters">
+      <div class="who"><b>Sam Rivera</b>sam@example.com</div>
+      <div class="meter"><b><span>Scans left</span><span>34 / 40</span></b><i style="--v:85%"></i></div>
+      <div class="meter"><b><span>AI requests left</span><span>51 / 60</span></b><i style="--v:85%"></i></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="main-top"><div><span class="hand">morning, Sam</span><h1>3 things to use today.</h1></div><a class="btn btn-ink" href="#"><svg class="i"><use href="#i-camera"/></svg> Scan a receipt</a></div>
+    <div class="cmd"><svg class="i"><use href="#i-mic"/></svg> Tell FridgeWise what happened… "used half the milk"<span class="btn btn-lime">Preview</span></div>
+    <div class="shelves">
+      <section class="shelf"><h2><span class="dot" style="--c:var(--tomato)"></span>Use today <small>3 items</small></h2><div class="shelf-row">
+        <div class="food"><b>2% Milk</b><small>1 gal · Fridge</small><span class="chip" style="--c:#f6c9bb">Today</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Leftover rice</b><small>2 cups · Fridge</small><span class="chip" style="--c:#f6c9bb">Today</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Baby spinach</b><small>5 oz · Fridge</small><span class="chip" style="--c:#f6c9bb">Today</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div></div></section>
+      <section class="shelf"><h2><span class="dot" style="--c:#e0b400"></span>Use soon <small>4 items</small></h2><div class="shelf-row">
+        <div class="food"><b>Chicken thighs</b><small>1.5 lb · Fridge</small><span class="chip" style="--c:#f5e7a3">2 days</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Strawberries</b><small>1 lb · Fridge</small><span class="chip" style="--c:#f5e7a3">2 days</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Sourdough</b><small>1 loaf · Pantry</small><span class="chip" style="--c:#f5e7a3">3 days</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Greek yogurt</b><small>32 oz · Fridge, opened</small><span class="chip" style="--c:#f5e7a3">4 days</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div></div></section>
+      <section class="shelf"><h2><span class="dot" style="--c:var(--sprout)"></span>Fresh <small>9 items</small></h2><div class="shelf-row">
+        <div class="food"><b>Sharp cheddar</b><small>8 oz · Fridge</small><span class="chip" style="--c:#d5f2c6">3 wks</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Eggs</b><small>12 · Fridge</small><span class="chip" style="--c:#d5f2c6">4 wks</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Carrots</b><small>2 lb · Fridge</small><span class="chip" style="--c:#d5f2c6">3 wks</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div><div class="food"><b>Frozen peas</b><small>1 bag · Freezer</small><span class="chip" style="--c:#d5f2c6">6 mo</span><div class="acts"><button class="ib" aria-label="Used"><svg class="i"><use href="#i-check"/></svg></button><button class="ib" aria-label="Tossed"><svg class="i"><use href="#i-trash"/></svg></button></div></div></div></section>
+    </div>
+  </main>
+</div>
+<script src="fx.js"></script>
+</body>
+</html>
