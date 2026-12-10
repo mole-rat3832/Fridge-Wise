@@ -137,6 +137,8 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2022',
       chunkSizeWarningLimit: 900,
+      // Never inline fonts as data: URIs: the CSP is font-src 'self' (netlify.toml), which blocks them.
+      assetsInlineLimit: (file: string) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
       rollupOptions: {
         output: {
           manualChunks: (id) => {
