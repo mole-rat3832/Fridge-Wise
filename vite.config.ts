@@ -9,7 +9,7 @@ const DESCRIPTION = 'Track the food you have at home and use it before it goes b
 
 // Pages that only make sense when signed in. They are kept out of search results.
 const PRIVATE_PATHS = ['/scan', '/add', '/item/', '/check', '/recipes', '/stats', '/settings', '/onboarding', '/reset-password'];
-const PUBLIC_PATHS = ['/', '/guide', '/signup', '/signin', '/privacy', '/terms', '/eula'];
+const PUBLIC_PATHS = ['/', '/guide', '/signup', '/signin', '/legal', '/privacy', '/terms', '/eula'];
 
 /**
  * Site files that depend on where the build is deployed:
@@ -137,6 +137,8 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'es2022',
       chunkSizeWarningLimit: 900,
+      // Never inline fonts as data: URIs: the CSP is font-src 'self' (netlify.toml), which blocks them.
+      assetsInlineLimit: (file: string) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
       rollupOptions: {
         output: {
           manualChunks: (id) => {

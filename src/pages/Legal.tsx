@@ -1,10 +1,10 @@
-import { FileText, Gavel, Printer, ShieldCheck, type LucideIcon } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import { Check, FileText, Gavel, Printer, Scale, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { RETENTION, UPDATED } from '../lib/legal';
 
 // Privacy Policy, Terms of Service and End User License Agreement. Written to match what the app
 // actually does (see README "Security and privacy" and the migrations); update both together.
-const UPDATED = 'October 24, 2026';
 const REPO = 'https://github.com/mole-rat3832/Fridge-Wise';
 const CONTACT = `${REPO}/issues`;
 
@@ -39,6 +39,10 @@ function Contact() {
 }
 
 function LegalDoc({ title, icon: Icon, summary, sections }: { title: string; icon: LucideIcon; summary: ReactNode[]; sections: Section[] }) {
+  const [active, setActive] = useState(sections[0]?.id);
+  const links = useRef(new Map<string, HTMLAnchorElement>());
+  const rail = useRef<HTMLSpanElement>(null);
+
   useEffect(() => {
     document.title = `${title} · FridgeWise`;
     return () => {
@@ -46,91 +50,118 @@ function LegalDoc({ title, icon: Icon, summary, sections }: { title: string; ico
     };
   }, [title]);
 
+  // Contents rail: the section crossing the upper third of the screen is the one being read.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: '-25% 0px -65% 0px' },
+    );
+    for (const s of sections) {
+      const el = document.getElementById(s.id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [sections]);
+
+  // Move the lit part of the rail next to the current link.
+  useEffect(() => {
+    const a = active ? links.current.get(active) : undefined;
+    if (!a || !rail.current) return;
+    rail.current.style.setProperty('--rail-top', `${a.offsetTop}px`);
+    rail.current.style.setProperty('--rail-h', `${a.offsetHeight}px`);
+  }, [active]);
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="max-w-3xl">
-        <p className="inline-flex items-center gap-2 rounded-full bg-tint px-3 py-1 text-xs font-bold uppercase tracking-wide text-fg-2">
-          <Icon size={14} aria-hidden /> Legal
-        </p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-        <p className="mt-2 text-fg-2">
-          Effective and last updated {UPDATED}. Applies to FridgeWise, the website and app at this address.
-        </p>
-      </header>
+    <>
+      <section className="fl-page-head">
+        <div className="fl-wrap">
+          <span className="fl-kicker inline-flex items-center gap-2">
+            <Icon size={16} aria-hidden /> Effective and last updated {UPDATED}.
+          </span>
+          <h1>{title}</h1>
+          <p className="fl-lede">Applies to FridgeWise, the website and app at this address.</p>
+        </div>
+      </section>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[15rem_1fr] lg:gap-12">
-        <nav aria-label="On this page" className="lg:sticky lg:top-20 lg:self-start">
-          <p className="text-xs font-bold uppercase tracking-wide text-fg-2">On this page</p>
-          <ol className="mt-2 space-y-1 text-sm">
-            {sections.map((s, i) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="block rounded-lg px-2 py-1 text-fg-2 hover:bg-tint hover:text-fg">
-                  {i + 1}. {s.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 hidden space-y-1 border-t border-line pt-4 text-sm lg:block">
-            {DOCS.filter((d) => d.label !== title).map((d) => (
-              <Link key={d.to} to={d.to} className="flex items-center gap-2 rounded-lg px-2 py-1 font-semibold hover:bg-tint">
-                <d.icon size={15} aria-hidden /> {d.label}
-              </Link>
-            ))}
-            <button type="button" className="flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left font-semibold hover:bg-tint" onClick={() => window.print()}>
-              <Printer size={15} aria-hidden /> Print or save as PDF
-            </button>
-          </div>
-        </nav>
-
-        <article className="min-w-0 max-w-3xl">
-          <section className="card border-l-4 border-l-accent p-5" aria-labelledby="short-version">
-            <h2 id="short-version" className="text-lg font-bold">
-              The short version
-            </h2>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-fg-2 marker:text-fg-3">
-              {summary.map((s, i) => (
-                <li key={i}>{s}</li>
+      <div className="fl-wrap fl-page-body">
+        <div className="fl-doc-grid">
+          <nav aria-label="On this page" className="fl-toc">
+            <ol>
+              <span ref={rail} className="fl-rail" aria-hidden />
+              {sections.map((s, i) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    aria-current={active === s.id ? 'true' : undefined}
+                    ref={(el) => {
+                      if (el) links.current.set(s.id, el);
+                      else links.current.delete(s.id);
+                    }}
+                  >
+                    {i + 1}. {s.title}
+                  </a>
+                </li>
               ))}
-            </ul>
-            <p className="mt-3 text-sm text-fg-2">This summary is for convenience. The full text below is what applies.</p>
-          </section>
-
-          {sections.map((s, i) => (
-            <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="legal scroll-mt-20 border-b border-line py-7 last:border-0">
-              <h2 id={`${s.id}-h`} className="text-xl font-bold">
-                {i + 1}. {s.title}
-              </h2>
-              <div className="mt-3 space-y-3 text-fg-2 [&_li]:pl-1 [&_strong]:text-fg [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">{s.body}</div>
-            </section>
-          ))}
-
-          <nav aria-label="Other legal documents" className="mt-6 flex flex-wrap gap-2">
-            {DOCS.filter((d) => d.label !== title).map((d) => (
-              <Link key={d.to} to={d.to} className="btn btn-secondary btn-sm">
-                <d.icon size={16} aria-hidden /> {d.label}
+            </ol>
+            <div className="fl-toc-more">
+              <Link to="/legal">
+                <Scale size={16} aria-hidden /> Legal overview
               </Link>
-            ))}
+              {DOCS.filter((d) => d.label !== title).map((d) => (
+                <Link key={d.to} to={d.to}>
+                  <d.icon size={16} aria-hidden /> {d.label}
+                </Link>
+              ))}
+              <button type="button" onClick={() => window.print()}>
+                <Printer size={16} aria-hidden /> Print or save as PDF
+              </button>
+            </div>
           </nav>
-        </article>
+
+          <article className="fl-reading">
+            <section className="fl-short fl-glass" aria-labelledby="short-version">
+              <h2 id="short-version">The short version</h2>
+              <ul>
+                {summary.map((s, i) => (
+                  <li key={i}>
+                    <Check size={18} aria-hidden />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+              <p>This summary is for convenience. The full text below is what applies.</p>
+            </section>
+
+            {sections.map((s, i) => (
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="legal">
+                <h2 id={`${s.id}-h`}>
+                  {i + 1}. {s.title}
+                </h2>
+                <div className="fl-body">{s.body}</div>
+              </section>
+            ))}
+
+            <nav aria-label="Other legal documents" className="fl-other-docs">
+              {DOCS.filter((d) => d.label !== title).map((d) => (
+                <Link key={d.to} to={d.to} className="fl-btn fl-btn-sm">
+                  <d.icon size={16} aria-hidden /> {d.label}
+                </Link>
+              ))}
+            </nav>
+          </article>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
 // --- Privacy Policy ---------------------------------------------------------------------------
 
-const RETENTION: Array<[string, string]> = [
-  ['Account, profile and settings', 'Until you delete your account'],
-  ['Food items, change history and saved recipes', 'Until you delete them or your account'],
-  ['Scan photos', '30 days after upload, then deleted automatically (or right away when you delete your account)'],
-  ['Household memberships', 'Until you leave the household, it is deleted, or you delete your account'],
-  ['Household invites', 'Until they are accepted, declined or cancelled, and at most 30 days'],
-  ['Unsaved recipe ideas', '14 days'],
-  ['Daily limit counters (time and type of each AI request)', '35 days'],
-  ['Push subscription and reminder log', 'Until you turn reminders off, the subscription expires, or you delete your account'],
-  ['Recipe chat with the AI chef', 'Not stored on our servers; kept in your browser tab until you close it or sign out'],
-  ['Offline copy on your device', 'Until you sign out, delete your account or clear the site data'],
-];
+
 
 export function PrivacyPolicy() {
   return (

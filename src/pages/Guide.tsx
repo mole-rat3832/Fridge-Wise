@@ -1,8 +1,8 @@
-import { ArrowRight, BellRing, BookOpen, ChartColumn, ChefHat, Compass, Download, Gauge, Lightbulb, MessageSquareText, Mic, Palette, Plus, ScanLine, Search, Target, UserRound, Users } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import { ArrowRight, BellRing, BookOpen, ChartColumn, ChefHat, Compass, Download, Gauge, Lightbulb, MessageSquareText, Palette, Plus, ScanLine, Search, Target, UserRound, Users } from 'lucide-react';
+import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTour } from '../components/Tour';
-import { FreshnessBadge, FRESHNESS_ICON, PageHeader } from '../components/ui';
+import { spotlight } from '../hooks/useFridgeLight';
 import { useAuth } from '../state/auth';
 
 // "How to use FridgeWise": the purpose of the app and a step-by-step guide for new users.
@@ -14,12 +14,13 @@ interface GuideStep {
   children: ReactNode;
   demo?: ReactNode;
   tip?: ReactNode;
+  wide?: boolean;
 }
 
 /** A small, non-interactive picture of part of the app. */
-function Demo({ children, label }: { children: ReactNode; label: string }) {
+function Demo({ children, label, className = 'fl-mock' }: { children: ReactNode; label: string; className?: string }) {
   return (
-    <figure className="mt-4 rounded-2xl border border-dashed border-line bg-bg p-3 sm:p-4" aria-label={label}>
+    <figure className={className} aria-label={label}>
       <div aria-hidden className="pointer-events-none select-none">
         {children}
       </div>
@@ -27,79 +28,160 @@ function Demo({ children, label }: { children: ReactNode; label: string }) {
   );
 }
 
+function SetupDemo() {
+  return (
+    <Demo label="Example: the three setup questions">
+      {[
+        ['Household size', '2'],
+        ['Timezone', 'From this device'],
+        ['Reminders', 'On'],
+      ].map(([q, a]) => (
+        <div key={q} className="fl-mrow">
+          <span>{q}</span>
+          <span />
+          <span />
+          <span className="fl-mute">{a}</span>
+        </div>
+      ))}
+    </Demo>
+  );
+}
+
 function ScanDemo() {
-  const rows = [
-    { name: 'Whole milk', date: 'Oct 20', check: false, on: true },
-    { name: 'Baby spinach', date: 'Oct 18', check: true, on: true },
-    { name: 'Paper bag', date: '', check: false, on: false },
-  ];
   return (
     <Demo label="Example: reviewing the lines found on a receipt">
-      <p className="mb-2 text-xs font-bold uppercase tracking-wide text-fg-2">Review 3 lines</p>
-      <ul className="space-y-2">
-        {rows.map((r) => (
-          <li
-            key={r.name}
-            className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border px-3 py-2 text-sm ${r.check ? 'border-lime ring-2 ring-lime/60' : 'border-line'} ${r.on ? '' : 'opacity-60'}`}
-          >
-            <span
-              className={`flex h-5 w-5 items-center justify-center rounded-md border text-[0.7rem] font-bold ${r.on ? 'border-transparent bg-accent text-on-accent' : 'border-line'}`}
-            >
-              {r.on ? '✓' : ''}
-            </span>
-            <span className="min-w-0 flex-1 truncate font-semibold">{r.name}</span>
-            {r.check && <span className="badge badge-yellow">Check this</span>}
-            {r.date && <span className="text-fg-2">{r.date}</span>}
-          </li>
-        ))}
-      </ul>
+      <div className="fl-mrow">
+        <span>Whole milk</span>
+        <span />
+        <span />
+        <span className="fl-mute">Oct 20</span>
+      </div>
+      <div className="fl-mrow">
+        <span>Baby spinach</span>
+        <span />
+        <span className="fl-new fl-new-soon">Check this</span>
+        <span className="fl-mute">Oct 18</span>
+      </div>
+      <div className="fl-mrow">
+        <span className="fl-mute">Paper bag</span>
+        <span />
+        <span />
+        <span className="fl-mute">unchecked</span>
+      </div>
     </Demo>
   );
 }
 
 function ListDemo() {
+  // Not <Demo>: .fl-lists styles its direct children, so each row is hidden from screen readers itself.
   return (
-    <Demo label="Example: the three freshness groups and an item with Used and Tossed buttons">
-      <div className="flex flex-wrap gap-2">
-        <FreshnessBadge status="red" />
-        <FreshnessBadge status="yellow" />
-        <FreshnessBadge status="green" />
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-line border-l-4 border-l-expired px-3 py-2 text-sm">
-        {(() => {
-          const Icon = FRESHNESS_ICON.red;
-          return <Icon size={18} />;
-        })()}
-        <span className="min-w-0 flex-1">
-          <span className="font-semibold">Greek yogurt</span>
-          <span className="block text-fg-2">Expires today · Fridge</span>
-        </span>
-        <span className="btn btn-secondary btn-sm">Used</span>
-        <span className="btn btn-ghost btn-sm">Tossed</span>
-      </div>
-    </Demo>
+    <figure className="fl-lists" aria-label="Example: the three freshness groups">
+      {(
+        [
+          ['Use today', 'var(--fl-today)', 3],
+          ['Use soon', 'var(--fl-soon)', 4],
+          ['Fresh', 'var(--fl-fresh)', 9],
+        ] as const
+      ).map(([label, c, n]) => (
+        <div key={label} aria-hidden style={{ '--c': c } as CSSProperties}>
+          <i />
+          {label}
+          <small>{n}</small>
+        </div>
+      ))}
+    </figure>
   );
 }
 
 function CommandDemo() {
   return (
-    <Demo label="Example: a plain-language update and its preview">
-      <div className="flex items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm">
-        <MessageSquareText size={16} className="text-fg-2" />
-        <span className="min-w-0 flex-1">I used half the milk and moved the chicken to the freezer</span>
-        <Mic size={16} className="text-fg-2" />
+    <Demo label="Example: a plain-language update and its preview" className="fl-mock fl-chat">
+      <p className="fl-bub me">I used half the milk and moved the chicken to the freezer</p>
+      <p className="fl-bub ai">Milk: 1 L → 0.5 L. Chicken thighs: Fridge → Freezer, keeps until Jan 12. Confirm?</p>
+    </Demo>
+  );
+}
+
+function ChefDemo() {
+  return (
+    <Demo label="Example: what you tell the AI chef">
+      <div className="fl-chips">
+        <span className="fl-chip on">Spinach</span>
+        <span className="fl-chip on">Chicken</span>
+        <span className="fl-chip">Something warm</span>
+        <span className="fl-chip">2 people</span>
+        <span className="fl-chip">No nuts</span>
       </div>
-      <div className="mt-2 rounded-xl bg-tint p-3 text-sm">
-        <p className="font-semibold">Preview</p>
-        <ul className="mt-1 list-disc pl-5 text-fg-2">
-          <li>Milk: 1 L → 0.5 L</li>
-          <li>Chicken thighs: Fridge → Freezer, keeps until Jan 12</li>
-        </ul>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <span className="btn btn-primary btn-sm">Confirm</span>
-          <span className="btn btn-ghost btn-sm">Cancel</span>
+    </Demo>
+  );
+}
+
+function ShoppingDemo() {
+  return (
+    <Demo label="Example: checking whether peanut butter is already at home">
+      <div className="fl-mrow">
+        <span className="inline-flex items-center gap-2">
+          <Search size={16} /> peanut butter
+        </span>
+        <span />
+        <span />
+        <span className="fl-new">Yes, 1 jar</span>
+      </div>
+      <div className="fl-mrow">
+        <span className="fl-mute">Pantry · opened Nov 2</span>
+        <span />
+        <span />
+        <span className="fl-mute">works offline</span>
+      </div>
+    </Demo>
+  );
+}
+
+function KitchenDemo() {
+  return (
+    <Demo label="Example: the Kitchen picker">
+      <div className="fl-chips">
+        <span className="fl-chip on">My kitchen</span>
+        <span className="fl-chip">Our flat</span>
+      </div>
+    </Demo>
+  );
+}
+
+function ReminderDemo() {
+  // Same wording as the real notification (supabase/functions/send-reminders).
+  return (
+    <Demo label="Example: a reminder notification">
+      <div className="fl-notif">
+        <img src="/brand/logo-128.png" alt="" width={36} height={36} />
+        <span>
+          <b>1 item to use today</b>
+          Greek yogurt (today), Baby spinach (tomorrow), Whole milk (in 2 days)
+        </span>
+      </div>
+    </Demo>
+  );
+}
+
+function LimitsDemo() {
+  return (
+    <Demo label="Example: the daily limit bars">
+      {(
+        [
+          ['Scans', 40, 31],
+          ['AI requests', 60, 52],
+        ] as const
+      ).map(([what, max, left]) => (
+        <div key={what} className="fl-limit">
+          <span>{what}</span>
+          <span className="fl-limit-bar">
+            <i style={{ '--w': `${(left / max) * 100}%` } as CSSProperties} />
+          </span>
+          <span className="fl-mute">
+            {left} of {max} left
+          </span>
         </div>
-      </div>
+      ))}
     </Demo>
   );
 }
@@ -109,6 +191,7 @@ const STEPS: GuideStep[] = [
     id: 'setup',
     icon: <UserRound size={22} />,
     title: 'Create your account',
+    demo: <SetupDemo />,
     children: (
       <>
         Sign up with your email and a password. FridgeWise then asks three quick things: how many people live with you, your timezone (so "today" and reminder
@@ -160,6 +243,7 @@ const STEPS: GuideStep[] = [
     id: 'recipes',
     icon: <ChefHat size={22} />,
     title: 'Cook what is expiring',
+    demo: <ChefDemo />,
     children: (
       <>
         Open <strong>Recipes</strong> and chat with the AI chef first: tell it what you feel like, any diet or allergies, how much time you have and how many
@@ -172,6 +256,7 @@ const STEPS: GuideStep[] = [
     id: 'shopping',
     icon: <Search size={22} />,
     title: 'Check before you buy',
+    demo: <ShoppingDemo />,
     children: (
       <>
         At the store, open <strong>Do I have it?</strong> and type an item to see if it is already at home, how much is left and when it expires. It works
@@ -183,6 +268,7 @@ const STEPS: GuideStep[] = [
     id: 'households',
     icon: <Users size={22} />,
     title: 'Share a kitchen with your household',
+    demo: <KitchenDemo />,
     children: (
       <>
         Open <strong>Households</strong> (in the sidebar, or <strong>Settings → Households</strong> on phones), give your household a name and invite the people
@@ -196,6 +282,7 @@ const STEPS: GuideStep[] = [
     id: 'reminders',
     icon: <BellRing size={22} />,
     title: 'Get a reminder before food expires',
+    demo: <ReminderDemo />,
     children: (
       <>
         In <strong>Settings → Reminders</strong>, turn on notifications and pick how many days ahead to be warned. You get one grouped notification in your
@@ -230,6 +317,8 @@ const STEPS: GuideStep[] = [
     id: 'limits',
     icon: <Gauge size={22} />,
     title: 'Know your daily AI limits',
+    demo: <LimitsDemo />,
+    wide: true,
     children: (
       <>
         Each account gets <strong>40 scans</strong> and <strong>60 AI requests</strong> (plain-language updates, recipe chats and ideas) per day. The bars at
@@ -251,124 +340,137 @@ export function Guide() {
     };
   }, []);
 
+  // Public: full-width Fridge Light page. In the app: the same cards inside the app's own column.
+  const wrap = inApp ? 'mx-auto max-w-5xl' : 'fl-wrap';
+
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader
-        title="How to use FridgeWise"
-        subtitle="A step-by-step guide for new users. It takes about three minutes to read."
-        icon={<BookOpen size={24} data-anim="wiggle" />}
-      />
-
-      <section className="card scroll-reveal p-5 sm:p-6" aria-labelledby="purpose-title">
-        <h2 id="purpose-title" className="flex items-center gap-2 text-lg font-bold">
-          <Lightbulb size={20} aria-hidden /> What FridgeWise is for
-        </h2>
-        <p className="mt-2 text-fg-2">
-          About 60% of the food that gets wasted is thrown away at home, usually because it was forgotten until it went bad. FridgeWise keeps a list of the food
-          you have, tells you what to use first, reminds you before it expires and suggests what to cook with it. The AI does the typing for you, but it never
-          changes anything without your OK.
-        </p>
-      </section>
-
-      <section className="card flex flex-col gap-4 bg-lime p-5 text-ink sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold">
-            <Compass size={20} aria-hidden /> {canTour ? 'Rather look around?' : 'Want to try it?'}
-          </h2>
-          <p className="mt-1 text-ink/80">
-            {canTour
-              ? 'The explore tour highlights each part of the app and explains what it does. Skip any step.'
-              : 'Create a free account and an explore tour shows you around the app the first time you open it.'}
-          </p>
+    <>
+      <section className={`fl-page-head${inApp ? ' fl-page-head-app' : ''}`}>
+        <div className={wrap}>
+          <span className="fl-kicker">
+            <BookOpen size={18} aria-hidden data-anim="wiggle" /> Three-minute read
+          </span>
+          <h1>How to use FridgeWise</h1>
+          <p className="fl-lede">A step-by-step guide for new users. It takes about three minutes to read.</p>
         </div>
-        {canTour ? (
-          <button type="button" className="btn shrink-0 bg-ink text-white hover:brightness-110" onClick={() => tour?.start()}>
-            <Compass size={18} aria-hidden data-anim="spin" /> Take the tour
-          </button>
-        ) : (
-          <Link to={session ? '/' : '/signup'} className="btn shrink-0 bg-ink text-white hover:brightness-110">
-            {session ? 'Open the app' : 'Create an account'} <ArrowRight size={18} aria-hidden data-anim="nudge" />
-          </Link>
-        )}
       </section>
 
-      <nav aria-label="Steps in this guide" className="flex flex-wrap gap-2">
-        {STEPS.map((s, i) => (
-          <a key={s.id} href={`#${s.id}`} className="chip max-w-full whitespace-normal text-left">
-            {i + 1}. {s.title}
-          </a>
-        ))}
-      </nav>
+      <div className={`${wrap} fl-page-body`}>
+        <div className="fl-g-intro">
+          <section className="fl-glass fl-g-card" aria-labelledby="purpose-title">
+            <h2 id="purpose-title">
+              <Lightbulb size={20} aria-hidden /> What FridgeWise is for
+            </h2>
+            <p>
+              About 60% of the food that gets wasted is thrown away at home, usually because it was forgotten until it went bad. FridgeWise keeps a list of the
+              food you have, tells you what to use first, reminds you before it expires and suggests what to cook with it. The AI does the typing for you, but it
+              never changes anything without your OK.
+            </p>
+          </section>
 
-      <ol className="space-y-4">
-        {STEPS.map((s, i) => (
-          <li key={s.id} id={s.id} className="card scroll-reveal scroll-mt-24 p-5 sm:p-6">
-            <div className="flex items-start gap-4">
-              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime text-ink" aria-hidden>
-                {s.icon}
-                <span className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-extrabold text-white ring-2 ring-surface">
-                  {i + 1}
-                </span>
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-lg font-bold">
-                  <span className="sr-only">Step {i + 1}: </span>
+          <section className="fl-glass fl-g-card fl-g-tour" aria-labelledby="tour-title">
+            <h2 id="tour-title">
+              <Compass size={20} aria-hidden /> {canTour ? 'Rather look around?' : 'Want to try it?'}
+            </h2>
+            <p>
+              {canTour
+                ? 'The explore tour highlights each part of the app and explains what it does. Skip any step.'
+                : 'Create a free account and an explore tour shows you around the app the first time you open it.'}
+            </p>
+            {canTour ? (
+              <button type="button" className="fl-btn fl-btn-light" onClick={() => tour?.start()}>
+                <Compass size={18} aria-hidden data-anim="spin" /> Take the tour
+              </button>
+            ) : (
+              <Link to={session ? '/' : '/signup'} className="fl-btn fl-btn-light">
+                {session ? 'Open the app' : 'Create an account'} <ArrowRight size={18} aria-hidden data-anim="nudge" />
+              </Link>
+            )}
+          </section>
+        </div>
+
+        <nav aria-label="Steps in this guide">
+          <ol className="fl-steps-nav">
+            {STEPS.map((s, i) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`}>
+                  <span className="fl-n" aria-hidden>
+                    {i + 1}
+                  </span>
                   {s.title}
-                </h2>
-                <p className="mt-1 text-fg-2">{s.children}</p>
-                {s.demo}
-                {s.tip && (
-                  <p className="mt-3 flex gap-2 rounded-xl bg-tint p-3 text-sm">
-                    <Lightbulb size={16} aria-hidden className="mt-0.5 shrink-0" />
-                    <span>{s.tip}</span>
-                  </p>
-                )}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-      <section className="card scroll-reveal p-5 sm:p-6" aria-labelledby="install-title">
-        <h2 id="install-title" className="flex items-center gap-2 text-lg font-bold">
-          <Download size={20} aria-hidden /> Install FridgeWise
-        </h2>
-        <p className="mt-1 text-fg-2">It works in the browser, but installing it gives you an app icon, a full-screen window and (on iPhone) notifications.</p>
-        <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-          {[
-            { d: 'iPhone and iPad', t: 'In Safari, tap Share, then Add to Home Screen.' },
-            { d: 'Android', t: 'In Chrome, open the ⋮ menu and tap Install app (or Add to Home screen).' },
-            { d: 'Computer', t: 'In Chrome or Edge, click the install icon at the right of the address bar.' },
-          ].map((x) => (
-            <div key={x.d} className="rounded-xl bg-tint p-3">
-              <dt className="font-semibold">{x.d}</dt>
-              <dd className="mt-0.5 text-sm text-fg-2">{x.t}</dd>
-            </div>
+        <ol className="fl-g-grid">
+          {STEPS.map((s, i) => (
+            <li key={s.id} id={s.id} className={`fl-spot${s.wide ? ' fl-wide' : ''}`} {...spotlight()}>
+              <span className="fl-spot-k">
+                <span aria-hidden className="inline-flex">
+                  {s.icon}
+                </span>
+                Step {i + 1}
+              </span>
+              <h2>
+                <span className="sr-only">Step {i + 1}: </span>
+                {s.title}
+              </h2>
+              <p>{s.children}</p>
+              {s.tip && (
+                <p className="fl-tip">
+                  <Lightbulb size={16} aria-hidden />
+                  <span>{s.tip}</span>
+                </p>
+              )}
+              {s.demo}
+            </li>
           ))}
-        </dl>
-      </section>
+        </ol>
 
-      <div className="flex flex-wrap gap-3 pb-4">
-        {session ? (
-          <>
-            <Link to="/scan?type=receipt" className="btn btn-primary">
-              <ScanLine size={18} aria-hidden data-anim="pop" /> Scan a receipt
-            </Link>
-            <Link to="/add" className="btn btn-secondary">
-              <Plus size={18} aria-hidden data-anim="turn" /> Add an item
-            </Link>
-          </>
-        ) : (
-          <>
-            <Link to="/signup" className="btn btn-primary">
-              Create your free account <ArrowRight size={18} aria-hidden data-anim="nudge" />
-            </Link>
-            <Link to="/" className="btn btn-secondary">
-              Back to the homepage
-            </Link>
-          </>
-        )}
+        <section className="fl-spot fl-g-install" aria-labelledby="install-title" {...spotlight()}>
+          <span className="fl-spot-k">
+            <Download size={20} aria-hidden /> Install
+          </span>
+          <h2 id="install-title">Install FridgeWise</h2>
+          <p>It works in the browser, but installing it gives you an app icon, a full-screen window and (on iPhone) notifications.</p>
+          <dl className="fl-three">
+            {[
+              { d: 'iPhone and iPad', t: 'In Safari, tap Share, then Add to Home Screen.' },
+              { d: 'Android', t: 'In Chrome, open the ⋮ menu and tap Install app (or Add to Home screen).' },
+              { d: 'Computer', t: 'In Chrome or Edge, click the install icon at the right of the address bar.' },
+            ].map((x) => (
+              <div key={x.d} className="fl-glass">
+                <dt>{x.d}</dt>
+                <dd>{x.t}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div className="fl-g-cta">
+          {session ? (
+            <>
+              <Link to="/scan?type=receipt" className="fl-btn fl-btn-light">
+                <ScanLine size={18} aria-hidden data-anim="pop" /> Scan a receipt
+              </Link>
+              <Link to="/add" className="fl-btn">
+                <Plus size={18} aria-hidden data-anim="turn" /> Add an item
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link to="/signup" className="fl-btn fl-btn-light">
+                Create your free account <ArrowRight size={18} aria-hidden data-anim="nudge" />
+              </Link>
+              <Link to="/" className="fl-btn">
+                Back to the homepage
+              </Link>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }

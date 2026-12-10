@@ -20,6 +20,7 @@ const Guide = lazy(() => import('./pages/Guide').then((m) => ({ default: m.Guide
 const PrivacyPolicy = lazy(() => import('./pages/Legal').then((m) => ({ default: m.PrivacyPolicy })));
 const TermsOfService = lazy(() => import('./pages/Legal').then((m) => ({ default: m.TermsOfService })));
 const Eula = lazy(() => import('./pages/Legal').then((m) => ({ default: m.Eula })));
+const LegalHub = lazy(() => import('./pages/LegalHub').then((m) => ({ default: m.LegalHub })));
 const Households = lazy(() => import('./pages/Households').then((m) => ({ default: m.Households })));
 const HouseholdPage = lazy(() => import('./pages/Households').then((m) => ({ default: m.HouseholdPage })));
 const ItemDetail = lazy(() => import('./pages/ItemDetail').then((m) => ({ default: m.ItemDetail })));
@@ -112,17 +113,16 @@ function PublicOrApp({ children }: { children: ReactNode }) {
   if (session && profile?.onboarded_at) return <Protected>{children}</Protected>;
   return (
     <PublicLayout>
-      <div className="px-4 py-6 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 sm:py-10">
-        <Suspense
-          fallback={
-            <div className="flex justify-center py-16">
-              <Spinner size={28} />
-            </div>
-          }
-        >
-          {children}
-        </Suspense>
-      </div>
+      {/* No wrapper padding: public pages bring their own full-width page head (fl-page-head). */}
+      <Suspense
+        fallback={
+          <div className="flex justify-center py-16">
+            <Spinner size={28} />
+          </div>
+        }
+      >
+        {children}
+      </Suspense>
     </PublicLayout>
   );
 }
@@ -164,7 +164,7 @@ function ResetRoute() {
 
 function NotFound() {
   return (
-    <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-4 text-center">
+    <div className="flex min-h-[50dvh] flex-col items-center justify-center gap-4 px-4 text-center">
       <h1 className="text-2xl font-bold">Page not found</h1>
       <Link to="/" className="btn btn-primary">
         Back to your kitchen
@@ -192,6 +192,7 @@ function AppRoutes() {
         }
       />
       <Route path="/guide" element={<PublicOrApp><Guide /></PublicOrApp>} />
+      <Route path="/legal" element={<LegalRoute><LegalHub /></LegalRoute>} />
       <Route path="/privacy" element={<LegalRoute><PrivacyPolicy /></LegalRoute>} />
       <Route path="/terms" element={<LegalRoute><TermsOfService /></LegalRoute>} />
       <Route path="/eula" element={<LegalRoute><Eula /></LegalRoute>} />

@@ -22,7 +22,7 @@ export function PageHeader({ title, subtitle, actions, icon }: { title: string; 
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+          <h1 className="fl-display text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
           {subtitle && <p className="mt-1 text-fg-2">{subtitle}</p>}
         </div>
       </div>

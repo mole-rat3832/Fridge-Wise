@@ -34,9 +34,9 @@ export const DEFAULT_APPEARANCE: Appearance = {
 
 /** The colors here are only for the previews in Settings; the real palettes are in index.css. */
 export const THEMES: Array<{ id: ThemePref; label: string; hint: string; dark: boolean | null; bg: string; surface: string; fg: string; accent: string }> = [
-  { id: 'system', label: 'Match device', hint: 'Light or dark, like your device', dark: null, bg: '#ffffff', surface: '#181b19', fg: '#141714', accent: '#6baa75' },
-  { id: 'light', label: 'Light', hint: 'Clean and bright', dark: false, bg: '#ffffff', surface: '#ffffff', fg: '#141714', accent: '#6baa75' },
-  { id: 'dark', label: 'Dark', hint: 'Easy on the eyes at night', dark: true, bg: '#0f110f', surface: '#181b19', fg: '#ffffff', accent: '#84dd63' },
+  { id: 'system', label: 'Match device', hint: 'Light or dark, like your device', dark: null, bg: '#f4f9f6', surface: '#0d1611', fg: '#070d09', accent: '#6baa75' },
+  { id: 'light', label: 'Light', hint: 'Clean and bright', dark: false, bg: '#f4f9f6', surface: '#ffffff', fg: '#070d09', accent: '#6baa75' },
+  { id: 'dark', label: 'Dark', hint: 'Easy on the eyes at night', dark: true, bg: '#070d09', surface: '#0d1611', fg: '#e9f1ec', accent: '#84dd63' },
   { id: 'grey', label: 'Grey', hint: 'Soft light grey', dark: false, bg: '#eceeef', surface: '#f8f9f9', fg: '#141714', accent: '#6baa75' },
   { id: 'graphite', label: 'Graphite', hint: 'Dark grey', dark: true, bg: '#232526', surface: '#2e3133', fg: '#ffffff', accent: '#84dd63' },
   { id: 'green', label: 'Green', hint: 'Fresh, light green', dark: false, bg: '#e9f3eb', surface: '#f8fcf8', fg: '#132016', accent: '#6baa75' },
@@ -77,8 +77,8 @@ const OPTIONS: { [K in keyof Appearance]: readonly Appearance[K][] } = {
 
 // Browser toolbar color (Android, installed app) for each theme; "system" keeps the two defaults in index.html.
 const TOOLBAR: Partial<Record<ThemePref, string>> = {
-  light: '#ffffff',
-  dark: '#0f110f',
+  light: '#f4f9f6',
+  dark: '#070d09',
   grey: '#eceeef',
   graphite: '#232526',
   green: '#e9f3eb',

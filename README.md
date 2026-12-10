@@ -24,14 +24,16 @@
 FridgeWise is in **beta** (the header says so next to the name).
 
 **Find your way around**
-- **Homepage** at `/` for visitors, built to be played with:
-  - **Live demo** in the hero: a working mini kitchen. Tap ✓ or the bin to mark food used or tossed, with a running "saved" total, money popping out and Undo. Scan a sample receipt to watch the beam read it and items drop in, or tap a plain-language command to see items change. Once you've played, a sign-up card shows what you just saved.
-  - **Feature demos** in tabs: Talk (a preview, Confirm and Undo), Cook (pick ingredients and get three recipes), Remind (a lock-screen notification at 8:00 AM) and Track (bars that grow).
-  - **Waste calculator** and animated UNEP figures.
-  - A sticky sign-up bar on phones, a setup strip, AI and privacy cards, and an FAQ.
-  - Everything is scripted in the browser, with no sign-in and no AI calls. It respects reduced motion.
+- **Homepage** at `/` for visitors, in the "Fridge Light" style (a dark kitchen lit by an open fridge):
+  - **Open-fridge hero**: the door swings open on load and the light spills onto shelves of labelled food.
+  - **The problem** in lit words as you scroll, with three UNEP Food Waste Index 2024 figures that count up and link to the source.
+  - **Feature cards** with a light that follows the pointer: Talk (tap an example update to see its preview), Cook (three recipes from what's expiring), Remind (one 8:00 AM reminder, this week's days) and Track (a sample eight-week chart).
+  - **Waste calculator** with ruler sliders, an LCD readout and a 40-segment meter.
+  - A three-panel getting-started strip, two drifting lanes of smaller features (they pause on hover or focus), a five-stage pipeline showing where the AI stops and you confirm, a two-column FAQ, and a sticky sign-up bar on phones.
+  - Everything is scripted in the browser, with no sign-in and no AI calls. With reduced motion (the system setting or Settings → Appearance) every effect shows its final state.
   - Signed-in users get their kitchen at `/` and can still read the homepage at `/about`.
-- **Legal pages**: Privacy Policy (`/privacy`), Terms of Service (`/terms`) and EULA (`/eula`), linked in the footer, on the auth pages and in Settings → Help. Sign-up says that creating an account accepts them. They describe what the app actually does: what is collected, Gemini processing, providers, retention periods (photos 30 days, recipe ideas 14 days, quota rows 35 days), deletion and export, and food-safety and AI disclaimers. Signing out also clears the offline copy of your kitchen from the device.
+- **Legal overview** (`/legal`): the three documents with what each covers, a chart of how long each kind of data is kept, and links to export your data or delete your account. Linked in the header, the footer and the sign-up fine print.
+- **Legal pages**: Privacy Policy (`/privacy`), Terms of Service (`/terms`) and EULA (`/eula`), each with a contents rail that lights up the section you're reading, a short-version summary and a print-friendly layout. Linked in the footer, on the auth pages and in Settings → Help. Sign-up says that creating an account accepts them. They describe what the app actually does: what is collected, Gemini processing, providers, retention periods (photos 30 days, recipe ideas 14 days, quota rows 35 days), deletion and export, and food-safety and AI disclaimers. Signing out also clears the offline copy of your kitchen from the device.
 - **How to use FridgeWise** (`/guide`): the app's purpose and a step-by-step guide for new users, with small pictures of each screen and install instructions per device. Public, and shown inside the app when you're signed in.
 - **Explore tour**: the first time you open the app, a spotlight draws a ring around each part (scan, add, plain-language updates, the freshness lists, filters, every section of the menu, your daily limits, help) and explains what it does. Skip it at any step, use the arrow keys or Esc, and replay it from Settings → Help or the guide. Steps whose part isn't on screen (an empty kitchen, the phone layout) are left out.
 - **Your account and daily limits** at the bottom of the sidebar: your name above your email, and bars for scans and AI requests left today. Hover over (or tap) a bar for the reset time: midnight in your timezone, shown like *12:00 AM EDT*, and how long until then. Settings shows the same meters on phones.
@@ -270,7 +272,7 @@ What `netlify.toml` and the build add:
 - **SPA routing**: every path that isn't a file serves `index.html`.
 - **Security headers** (see [Security and privacy](#security-and-privacy)). If you use a Supabase custom domain, add it to `connect-src` and `img-src` in the CSP.
 - **Caching**: hashed `/assets/*` are cached for a year; `sw.js` and the manifest are always revalidated so installed apps update.
-- **robots.txt and sitemap.xml**, written at build time from Netlify's `URL`. Signed-in pages are disallowed; the homepage, the guide and the sign-in and sign-up pages are listed. Deploy previews and branch deploys get `Disallow: /` and a `noindex` tag. Set `SITE_URL` to override the address (another host or a custom domain).
+- **robots.txt and sitemap.xml**, written at build time from Netlify's `URL`. Signed-in pages are disallowed; the homepage, the guide, the legal pages and the sign-in and sign-up pages are listed. Deploy previews and branch deploys get `Disallow: /` and a `noindex` tag. Set `SITE_URL` to override the address (another host or a custom domain).
 - **llms.txt** ([llmstxt.org](https://llmstxt.org)): a plain-language summary of what FridgeWise does, for AI assistants, with absolute links to the site. Edit it in `site/llms.txt`.
 - **Link previews**: Open Graph and Twitter tags with `og-image.png`, and a preconnect to Supabase.
 - **Install screenshots** in the web app manifest (Chrome and Edge show them in the install dialog). They're not precached.
