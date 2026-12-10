@@ -1,0 +1,2578 @@
+/*
+ * Fridge Light: the FridgeWise look.
+ *   IDEA    opening the fridge in a dark kitchen: the door swings, the cold light spills out
+ *   COLOUR  night green-black, cold fridge-light white, brand sprout green for the one thing that matters
+ *   TYPE    Instrument Sans (display and text), Instrument Serif only for big numbers, Doto only for the
+ *           calculator's LCD readout
+ *
+ * Two scopes:
+ *   .fl        the public pages (home, guide, legal, sign-in). Always the night palette. It also points the
+ *              app tokens (--fw-*) at that palette, so shared components (.input, .card, ErrorNote) match.
+ *   (no .fl)   inside the app the same fl- classes read the app tokens, so they follow the 8 themes, dark
+ *              mode, contrast and accent settings.
+ *
+ * Sizes are in rem so the "Text size" setting scales them. A font picked in Settings > Text and font
+ * replaces all three faces (see :root[data-font] below).
+ */
+
+:root {
+  --fl-font: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fl-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --fl-dot: 'Doto Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* App context: derived from the theme tokens. */
+  --fl-panel: var(--fw-surface);
+  --fl-glass: color-mix(in srgb, var(--fw-fg) 5%, transparent);
+  --fl-glass-2: color-mix(in srgb, var(--fw-fg) 9%, transparent);
+  --fl-edge: var(--fw-line);
+  --fl-light: var(--fw-fg);
+  --fl-on-light: var(--fw-bg);
+  --fl-text: var(--fw-fg);
+  --fl-text-2: var(--fw-fg-2);
+  --fl-text-3: var(--fw-fg-3);
+  --fl-hi: var(--fw-fg);
+  --fl-glow: var(--fw-accent);
+  --fl-today: var(--color-expired);
+  --fl-soon: var(--color-lime);
+  --fl-fresh: var(--color-sprout);
+
+  /* App headings and big numbers: Fridge Light faces in the default theme, the picked font otherwise. */
+  --font-display: var(--font-sans);
+  --font-num: var(--font-sans);
+}
+:root:where(:not([data-theme])) {
+  --font-display: 'Instrument Sans Variable', var(--font-sans);
+  --font-num: var(--fl-serif);
+}
+:root.dark:where(:not([data-theme])) {
+  --fl-today: #ff7a5c;
+  --fl-soon: #ffd166;
+}
+:root[data-font] {
+  --fl-font: var(--font-sans);
+  --fl-serif: var(--font-sans);
+  --fl-dot: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-num: var(--font-sans);
+}
+
+/* ===================================================================================== */
+/* Public scope                                                                          */
+/* ===================================================================================== */
+.fl {
+  color-scheme: dark;
+  --night: #070d09;
+  --night-2: #0d1611;
+  --fl-panel: #0d1611;
+  --fl-glass: rgb(235 246 240 / 0.06);
+  --fl-glass-2: rgb(235 246 240 / 0.1);
+  --fl-edge: rgb(235 246 240 / 0.15);
+  --fl-light: #eef8f2;
+  --fl-on-light: #070d09;
+  --fl-text: #e9f1ec;
+  --fl-text-2: rgb(233 241 236 / 0.74); /* 9.7:1 on night */
+  --fl-text-3: rgb(233 241 236 / 0.6); /* 6.6:1 on night, 5.9:1 on night-2 */
+  --fl-hi: #84dd63;
+  --fl-glow: #84dd63;
+  --fl-today: #ff7a5c;
+  --fl-soon: #ffd166;
+  --fl-fresh: #84dd63;
+
+  /* The app tokens, for shared components rendered on these pages. */
+  --fw-bg: #070d09;
+  --fw-surface: #0d1611;
+  --fw-tint: rgb(235 246 240 / 0.06);
+  --fw-line: rgb(235 246 240 / 0.18);
+  --fw-fg: #e9f1ec;
+  --fw-fg-2: rgb(233 241 236 / 0.74);
+  --fw-fg-3: rgb(233 241 236 / 0.6);
+  --fw-accent: #84dd63;
+  --fw-on-accent: #070d09;
+  --fw-danger: #ff9b85;
+  --fw-focus: #84dd63;
+
+  background: var(--night);
+  color: var(--fl-text);
+  font-family: var(--fl-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+:root[data-contrast='high'] .fl {
+  --fl-text-2: #f2f7f4;
+  --fl-text-3: rgb(233 241 236 / 0.86);
+  --fl-edge: rgb(235 246 240 / 0.5);
+  --fw-fg-2: #f2f7f4;
+  --fw-fg-3: rgb(233 241 236 / 0.86);
+  --fw-line: rgb(235 246 240 / 0.5);
+}
+/* Long public pages scroll smoothly to in-page links (not with reduced motion: see the end). */
+html:has(.fl-page) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: #070d09;
+}
+.fl :where(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.fl :where(a) {
+  color: inherit;
+}
+.fl :focus-visible {
+  outline: 2px solid var(--fl-glow);
+  outline-offset: 3px;
+}
+.fl-wrap {
+  max-width: 77.5rem;
+  margin: 0 auto;
+  padding-inline: max(4vw, 18px, env(safe-area-inset-left));
+}
+.fl-band {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+.fl-band-tight {
+  padding-top: 0;
+}
+.fl-h2 {
+  font-size: clamp(2.25rem, 1rem + 3.6vw, 3.75rem);
+}
+.fl-h3 {
+  font-size: 1.3125rem;
+  letter-spacing: -0.02em;
+}
+.fl-lede {
+  font-size: 1.1875rem;
+  color: var(--fl-text-2);
+  max-width: 34em;
+}
+.fl-lede a {
+  color: var(--fl-text);
+  text-underline-offset: 3px;
+}
+.fl-glass {
+  background: var(--fl-glass);
+  border: 1px solid var(--fl-edge);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(14px);
+}
+.fl-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  margin-bottom: 0.875rem;
+  color: var(--fl-hi);
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.fl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--fl-edge);
+  background: var(--fl-glass);
+  color: var(--fl-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.fl-btn:hover {
+  background: var(--fl-glass-2);
+}
+.fl-btn:active {
+  transform: scale(0.98);
+}
+.fl-btn-light {
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  border-color: transparent;
+  box-shadow: 0 0 40px -6px color-mix(in srgb, var(--fl-light) 50%, transparent);
+}
+.fl-btn-light:hover {
+  background: color-mix(in srgb, var(--fl-light) 88%, #fff);
+}
+/* Shimmer sweep across the light button. */
+.fl-btn-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(132 221 99 / 0.5) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: fl-shimmer 3.2s ease-in-out infinite;
+}
+@keyframes fl-shimmer {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+.fl-btn-sm {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+}
+
+/* Shared app components on the public pages: inputs and primary buttons in the Fridge Light style. */
+.fl .input {
+  min-height: 3.125rem;
+  border-radius: 0.875rem;
+  background: rgb(0 0 0 / 0.25);
+  border-color: var(--fl-edge);
+  padding-inline: 1rem;
+}
+.fl .input:focus {
+  outline: none;
+  border-color: var(--fl-glow);
+  box-shadow: 0 0 0 4px rgb(132 221 99 / 0.18);
+}
+.fl .label {
+  font-weight: 500;
+  color: var(--fl-text-2);
+}
+.fl .btn-primary {
+  min-height: 3.25rem;
+  border-radius: 999px;
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  box-shadow: 0 0 40px -10px rgb(238 248 242 / 0.5);
+}
+.fl .btn-secondary {
+  border-radius: 999px;
+}
+
+/* ---------- Header: floating glass pill ---------- */
+.fl-top {
+  position: sticky;
+  top: max(0.75rem, env(safe-area-inset-top));
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 0 max(0.75rem, env(safe-area-inset-left));
+  margin-top: max(0.75rem, env(safe-area-inset-top));
+  pointer-events: none;
+}
+.fl-top-in {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: rgb(13 22 17 / 0.72);
+  border: 1px solid var(--fl-edge);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.8);
+}
+.fl-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 0.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  /* The wordmark keeps its size at any text size, like the logo. */
+  font-size: 17px;
+}
+.fl-brand img {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+.fl-nav {
+  display: flex;
+  gap: 2px;
+}
+.fl-nav a,
+.fl-signin {
+  padding: 9px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--fl-text-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.fl-nav a:hover,
+.fl-nav a[aria-current='page'],
+.fl-signin:hover {
+  color: var(--fl-text);
+  background: var(--fl-glass);
+}
+.fl-top .fl-btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+/* ---------- Hero: the open fridge ---------- */
+.fl-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: -4.5rem;
+  padding: 8rem 0 5.5rem;
+}
+.fl-hero::before {
+  content: '';
+  position: absolute;
+  right: 8%;
+  top: 0;
+  width: 900px;
+  height: 900px;
+  max-width: 140vw;
+  background: radial-gradient(closest-side, rgb(238 248 242 / 0.16), transparent 70%);
+  pointer-events: none;
+  animation: fl-glow 1.2s 0.5s both ease-out;
+}
+.fl-hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.fl-hero h1 {
+  font-size: clamp(2.75rem, 1rem + 5vw, 5.25rem);
+  letter-spacing: -0.045em;
+}
+.fl-hero h1 span {
+  color: var(--fl-text-3);
+}
+.fl-hero .fl-lede {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+.fl-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.fl-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.375rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fl-text-3);
+  font-size: 0.9375rem;
+}
+.fl-proof li {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.fl-hero-signin {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--fl-text-3);
+}
+.fl-hero-signin a {
+  color: var(--fl-text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.fl-fridge {
+  position: relative;
+  height: 600px;
+  perspective: 1600px;
+}
+.fl-cavity {
+  position: absolute;
+  left: 8%;
+  right: 22%;
+  top: 0;
+  bottom: 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #f3faf6, #d7e6dd 70%, #b9cbc0);
+  box-shadow:
+    inset 0 0 0 10px #c9d8cf,
+    inset 0 30px 60px -20px #fff,
+    0 0 120px 10px rgb(238 248 242 / 0.22);
+  overflow: hidden;
+}
+.fl-cavity > * {
+  animation: fl-glow 1.2s 0.5s both ease-out;
+}
+.fl-lamp {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  translate: -50% 0;
+  width: 60px;
+  height: 10px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 30px 12px rgb(255 255 255 / 0.9);
+}
+.fl-cone {
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  translate: -50% 0;
+  width: 140%;
+  height: 90%;
+  background: conic-gradient(from 180deg at 50% 0, transparent 140deg, rgb(255 255 255 / 0.55) 180deg, transparent 220deg);
+  filter: blur(6px);
+  opacity: 0.9;
+}
+.fl-shelf {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 10px;
+  background: linear-gradient(rgb(255 255 255 / 0.9), rgb(190 215 200 / 0.5));
+  box-shadow: 0 8px 12px -6px rgb(40 70 50 / 0.35);
+  border-radius: 2px;
+}
+.fl-food {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 10px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0d1611;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 10px 18px -10px rgb(20 40 30 / 0.5);
+  white-space: nowrap;
+}
+.fl-food i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.fl-food small {
+  color: #55635a;
+  font-size: inherit;
+  font-weight: 500;
+}
+.fl-crisper {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  height: calc(18% - 22px);
+  border-radius: 10px 10px 18px 18px;
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(200 222 208 / 0.7));
+  border: 2px solid rgb(255 255 255 / 0.8);
+}
+.fl-crisper::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  translate: -50% 0;
+  width: 70px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(120 150 130 / 0.4);
+}
+.fl-door {
+  position: absolute;
+  left: 78%;
+  top: 0;
+  bottom: 0;
+  width: 26%;
+  transform-origin: 0 50%;
+  transform: rotateY(-58deg);
+  border-radius: 30px;
+  background: linear-gradient(90deg, #c8d6ce, #edf5f0 40%, #dce8e1);
+  box-shadow:
+    -20px 0 60px -20px rgb(0 0 0 / 0.6),
+    inset 0 0 0 8px #d4e1d9;
+  animation: fl-open 1.4s 0.2s both cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.fl-door::before,
+.fl-door::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 50px;
+  border-radius: 6px;
+  border: 3px solid #b5c6bb;
+  border-top: 0;
+}
+.fl-door::before {
+  top: 20%;
+}
+.fl-door::after {
+  top: 53%;
+}
+.fl-spill {
+  position: absolute;
+  left: -60%;
+  bottom: -60px;
+  width: 140%;
+  height: 120px;
+  background: radial-gradient(closest-side, rgb(238 248 242 / 0.22), transparent);
+  filter: blur(10px);
+  pointer-events: none;
+}
+@keyframes fl-open {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-58deg);
+  }
+}
+@keyframes fl-glow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Problem: scroll-lit words ---------- */
+.fl-lit {
+  font-size: clamp(1.875rem, 0.8rem + 3.2vw, 3.375rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  max-width: 22em;
+}
+.fl-lit .w {
+  color: rgb(233 241 236 / 0.2);
+  transition: color 0.3s;
+}
+.fl-lit .w.on {
+  color: var(--fl-text);
+}
+.fl-lit .w.hi.on {
+  color: var(--fl-hi);
+}
+.fl-figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.125rem;
+  margin: 3.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-fig {
+  padding: 1.625rem;
+}
+.fl-fig b {
+  display: block;
+  font: 400 clamp(3.375rem, 1rem + 4.5vw, 5rem) / 0.9 var(--fl-serif);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.fl-fig p {
+  margin-top: 0.625rem;
+  color: var(--fl-text-2);
+}
+.fl-src {
+  margin-top: 1.125rem;
+  color: var(--fl-text-3);
+  font-size: 0.875rem;
+}
+.fl-src a {
+  color: var(--fl-text-2);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Spotlight cards (features, guide) ---------- */
+.fl-spot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem;
+  margin-top: 3.25rem;
+}
+.fl-spot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-height: 22.5rem;
+  padding: clamp(1.375rem, 3vw, 1.875rem);
+  border-radius: 1.625rem;
+  background: var(--fl-panel);
+  border: 1px solid var(--fl-edge);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* The glow follows the pointer (--mx, --my are set by useSpotlight) and rests in the top corner. */
+.fl-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx, 70%) var(--my, 0%), color-mix(in srgb, var(--fl-glow) 14%, transparent), transparent 45%);
+  pointer-events: none;
+}
+.fl-spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(300px circle at var(--mx, 70%) var(--my, 0%), color-mix(in srgb, var(--fl-glow) 80%, transparent), transparent 50%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.fl-spot-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--fl-hi);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.fl-spot h3 {
+  font-weight: 600;
+  font-size: 1.3125rem;
+  letter-spacing: -0.02em;
+}
+.fl-spot p {
+  color: var(--fl-text-2);
+  max-width: 30em;
+}
+.fl-mock {
+  margin-top: auto;
+  padding: 1rem;
+  border-radius: 1.125rem;
+  background: var(--fl-glass);
+  border: 1px solid var(--fl-edge);
+  font-size: 0.9375rem;
+}
+.fl-mrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 0.625rem;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--fl-edge);
+}
+.fl-mrow:first-child {
+  border-top: 0;
+}
+.fl-old {
+  color: var(--fl-text-3);
+  text-decoration: line-through;
+}
+.fl-new {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--fl-fresh);
+  color: #070d09;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fl-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--fl-edge);
+  font-size: 0.875rem;
+  color: var(--fl-text-2);
+  background: transparent;
+  font-family: inherit;
+}
+button.fl-chip {
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+.fl-chip.on,
+.fl-chip[aria-pressed='true'] {
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  border-color: transparent;
+  font-weight: 600;
+}
+.fl-recs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+.fl-rec {
+  padding: 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--fl-glass-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.fl-rec small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--fl-text-3);
+  font-weight: 400;
+}
+.fl-lock {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+.fl-lock .ic {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+}
+.fl-lock small {
+  color: var(--fl-text-3);
+  font-size: 0.875rem;
+}
+.fl-lock + .fl-lock {
+  margin-top: 0.625rem;
+}
+.fl-lock.fl-old-note {
+  opacity: 0.45;
+  transform: scale(0.96);
+}
+.fl-daystrip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 0.875rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--fl-text-3);
+}
+.fl-daystrip span {
+  padding: 0.5rem 0;
+  border-radius: 10px;
+  border: 1px solid var(--fl-edge);
+}
+.fl-daystrip b {
+  display: block;
+  font: 400 1.375rem/1.1 var(--fl-serif);
+  color: var(--fl-text);
+}
+.fl-daystrip .now {
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  border-color: transparent;
+}
+.fl-daystrip .now b {
+  color: var(--fl-on-light);
+}
+.fl-spark {
+  display: block;
+  width: 100%;
+  height: 140px;
+}
+.fl-spark-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+.fl-bub {
+  max-width: 90%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+  font-size: 0.9375rem;
+}
+.fl-bub.me {
+  margin-left: auto;
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  border-bottom-right-radius: 4px;
+}
+.fl-bub.ai {
+  background: var(--fl-glass-2);
+  border-bottom-left-radius: 4px;
+}
+.fl-lists {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.fl-lists > div {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.875rem;
+  background: var(--fl-glass);
+  border: 1px solid var(--fl-edge);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.fl-lists i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 12px var(--c);
+}
+.fl-lists small {
+  margin-left: auto;
+  color: var(--fl-text-3);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+/* ---------- Calculator: ruler sliders, LCD readout, 40-segment meter ---------- */
+.fl-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 3.25rem;
+  overflow: hidden;
+}
+.fl-calc-in {
+  display: grid;
+  align-content: start;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-right: 1px solid var(--fl-edge);
+}
+.fl-field {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--fl-edge);
+}
+.fl-field:first-child {
+  padding-top: 0;
+}
+.fl-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-weight: 500;
+  color: var(--fl-text-2);
+}
+.fl-field output {
+  color: var(--fl-text);
+  font: 600 1.375rem/1 var(--fl-font);
+  font-variant-numeric: tabular-nums;
+}
+.fl-calc-note {
+  margin-top: 1.125rem;
+  font-size: 0.875rem;
+  color: var(--fl-text-3);
+}
+/* The ruler: fine ticks every 10px and taller ones every 50px under the track. */
+.fl-ruler {
+  position: relative;
+  margin-top: 0.75rem;
+}
+.fl-ruler::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 14px;
+  translate: 0 -50%;
+  background:
+    repeating-linear-gradient(90deg, rgb(233 241 236 / 0.35) 0 1px, transparent 1px 10px) 0 50% / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, rgb(233 241 236 / 0.55) 0 1px, transparent 1px 50px) 0 50% / 100% 14px no-repeat;
+  pointer-events: none;
+}
+.fl-range {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.fl-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--fl-glow) var(--p, 50%), rgb(255 255 255 / 0.14) var(--p, 50%));
+}
+.fl-range::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.14);
+}
+.fl-range::-moz-range-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--fl-glow);
+}
+.fl-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 34px;
+  margin-top: -15.5px;
+  border-radius: 8px;
+  background: var(--fl-light);
+  box-shadow:
+    0 0 0 5px rgb(132 221 99 / 0.2),
+    0 0 20px rgb(238 248 242 / 0.6);
+}
+.fl-range::-moz-range-thumb {
+  width: 16px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--fl-light);
+  box-shadow:
+    0 0 0 5px rgb(132 221 99 / 0.2),
+    0 0 20px rgb(238 248 242 / 0.6);
+}
+.fl-range:focus-visible {
+  outline-offset: 0;
+}
+.fl-calc-out {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(circle at 80% 20%, rgb(132 221 99 / 0.1), transparent 60%);
+}
+.fl-lcd {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.625rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 30% 0%, rgb(203 255 77 / 0.07), transparent 60%),
+    #040805;
+  border: 1px solid rgb(203 255 77 / 0.18);
+  box-shadow:
+    inset 0 2px 18px rgb(0 0 0 / 0.7),
+    0 0 60px -20px rgb(203 255 77 / 0.35);
+  color: #cbff4d;
+}
+.fl-lcd-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgb(203 255 77 / 0.75);
+}
+.fl-lcd-big {
+  font: 800 clamp(3.5rem, 1rem + 6vw, 7rem) / 0.95 var(--fl-dot);
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px rgb(203 255 77 / 0.5);
+  overflow-wrap: anywhere;
+}
+.fl-segs {
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 1rem;
+}
+.fl-segs i {
+  height: 18px;
+  border-radius: 2px;
+  background: rgb(203 255 77 / 0.13);
+  transition: background-color 0.15s;
+}
+.fl-segs i.on {
+  background: #cbff4d;
+  box-shadow: 0 0 8px rgb(203 255 77 / 0.6);
+}
+.fl-segs-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  color: rgb(203 255 77 / 0.7);
+}
+.fl-lcd p {
+  margin-top: 0.875rem;
+  color: rgb(255 255 255 / 0.82);
+}
+.fl-lcd p b {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.fl-calc-out .fl-btn {
+  align-self: flex-start;
+}
+
+/* ---------- Getting started: three-panel strip ---------- */
+.fl-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 3.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+.fl-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.5rem;
+  border-right: 1px solid var(--fl-edge);
+}
+.fl-panel:last-child {
+  border-right: 0;
+}
+.fl-scene {
+  position: relative;
+  height: 13rem;
+  border-radius: 1rem;
+  border: 1px solid var(--fl-edge);
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+    var(--fl-panel);
+  overflow: hidden;
+}
+/* A soft pool of light under each drawing. */
+.fl-scene::after {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -30px;
+  height: 60px;
+  background: radial-gradient(closest-side, rgb(238 248 242 / 0.2), transparent);
+}
+.fl-scene svg {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  overflow: visible;
+}
+.fl-speech {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+  max-width: 72%;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.8);
+}
+.fl-speech::after {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 0;
+}
+.fl-panel-n {
+  color: var(--fl-hi);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.fl-panel h3 {
+  font-size: 1.5rem;
+}
+.fl-panel p {
+  color: var(--fl-text-2);
+}
+
+/* ---------- More features: two drifting lanes ---------- */
+.fl-lanes {
+  /* Columns of the still grid the lanes become with reduced motion. */
+  --lane-cols: 4;
+  display: grid;
+  gap: 1rem;
+  margin-top: 3.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.fl-lane {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: fl-lane 46s linear infinite;
+}
+.fl-lane.rev {
+  animation-direction: reverse;
+}
+.fl-lanes:hover .fl-lane,
+.fl-lanes:focus-within .fl-lane {
+  animation-play-state: paused;
+}
+@keyframes fl-lane {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+.fl-mc {
+  width: 18.75rem;
+  padding: 1.375rem;
+  border-radius: 1.25rem;
+  background: var(--fl-panel);
+  border: 1px solid var(--fl-edge);
+}
+.fl-mc svg {
+  color: var(--fl-hi);
+}
+.fl-mc h3 {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.fl-mc p {
+  margin-top: 0.25rem;
+  color: var(--fl-text-2);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Trust: the five-stage pipeline ---------- */
+.fl-pipe {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 3.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-pipe::before {
+  content: '';
+  position: absolute;
+  left: 3rem;
+  /* Ends at the centre of the last node: column 5 starts at 80% plus 4/5 of the gaps. */
+  right: calc(20% - 0.7rem - 3.125rem);
+  top: 3.125rem;
+  height: 2px;
+  background: var(--fl-edge);
+}
+.fl-token {
+  position: absolute;
+  top: calc(3.125rem - 5px);
+  left: 3rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fl-light);
+  box-shadow: 0 0 18px 6px rgb(132 221 99 / 0.7);
+  animation: fl-token 5s ease-in-out infinite;
+}
+@keyframes fl-token {
+  0% {
+    left: 3rem;
+  }
+  90%,
+  100% {
+    left: calc(80% + 0.7rem + 3.125rem - 6px);
+  }
+}
+.fl-stage {
+  position: relative;
+}
+.fl-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 6.25rem;
+  height: 6.25rem;
+  border-radius: 1.625rem;
+  background: var(--fl-panel);
+  border: 1px solid var(--fl-edge);
+}
+.fl-stage.you .fl-node {
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  box-shadow: 0 0 50px -6px rgb(238 248 242 / 0.55);
+}
+.fl-stage h3 {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+.fl-stage.you h3::after {
+  content: ' (you)';
+  color: var(--fl-hi);
+}
+.fl-stage p {
+  margin-top: 0.375rem;
+  color: var(--fl-text-2);
+  font-size: 0.9375rem;
+}
+.fl-promises {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 2.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-promises li {
+  padding: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--fl-text-2);
+}
+.fl-promises b {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--fl-text);
+}
+
+/* ---------- FAQ: quiet hairline accordion ---------- */
+.fl-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.fl-qa {
+  border-bottom: 1px solid var(--fl-edge);
+}
+.fl-qa summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.1875rem;
+  font-weight: 500;
+}
+.fl-qa summary::-webkit-details-marker {
+  display: none;
+}
+.fl-qa summary svg {
+  flex: none;
+  color: var(--fl-text-3);
+  transition: transform 0.25s;
+}
+.fl-qa[open] summary svg {
+  transform: rotate(45deg);
+  color: var(--fl-hi);
+}
+.fl-qa p {
+  max-width: 38em;
+  padding-bottom: 1.375rem;
+  color: var(--fl-text-2);
+}
+
+/* ---------- Final call to action: the door closing on a lit seam ---------- */
+.fl-final-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 2.5rem;
+  align-items: center;
+  padding: clamp(2.5rem, 6vw, 5.5rem);
+  border-radius: 2.25rem;
+  background: linear-gradient(120deg, var(--night-2), #0b140f);
+  border: 1px solid var(--fl-edge);
+  overflow: hidden;
+}
+.fl-final-in::before {
+  content: '';
+  position: absolute;
+  right: 60px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--fl-light);
+  box-shadow:
+    0 0 40px 10px rgb(238 248 242 / 0.5),
+    0 0 140px 50px rgb(238 248 242 / 0.14);
+}
+.fl-final-in h2 {
+  font-size: clamp(2.625rem, 1rem + 4.4vw, 4.75rem);
+}
+.fl-closing {
+  position: absolute;
+  right: 63px;
+  top: 0;
+  bottom: 0;
+  width: 230px;
+}
+.fl-door2 {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #121c16, #1d2a22 70%, #2a3a31);
+  border-left: 1px solid var(--fl-edge);
+}
+.fl-door2::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 38%;
+  width: 8px;
+  height: 110px;
+  border-radius: 4px;
+  background: rgb(238 248 242 / 0.22);
+}
+.fl-door2::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, rgb(238 248 242 / 0.18));
+}
+
+/* ---------- Phone sign-up bar ---------- */
+.fl-sticky {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 0.75rem max(1rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-bottom));
+  background: rgb(13 22 17 / 0.85);
+  border-top: 1px solid var(--fl-edge);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: transform 0.3s;
+}
+.fl-sticky[aria-hidden='true'] {
+  transform: translateY(100%);
+  pointer-events: none;
+}
+.fl-sticky > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 36rem;
+  margin: 0 auto;
+  font-size: 0.875rem;
+}
+.fl-sticky strong {
+  display: block;
+}
+.fl-sticky span {
+  color: var(--fl-text-2);
+}
+@media (min-width: 1024px) {
+  .fl-sticky {
+    display: none;
+  }
+}
+
+/* ---------- Footer: giant outlined wordmark ---------- */
+.fl-foot {
+  border-top: 1px solid var(--fl-edge);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.fl-foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+}
+.fl-foot-grid > * {
+  padding: 2rem 1.5rem;
+  border-right: 1px solid var(--fl-edge);
+}
+.fl-foot-grid > *:first-child {
+  padding-left: 0;
+}
+.fl-foot-grid > *:last-child {
+  border-right: 0;
+}
+.fl-foot h2 {
+  margin: 0 0 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fl-text-3);
+}
+.fl-foot ul {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-foot ul a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.75rem;
+  color: var(--fl-text-2);
+  text-decoration: none;
+}
+.fl-foot ul a:hover {
+  color: var(--fl-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fl-foot p {
+  max-width: 28em;
+  margin-top: 0.875rem;
+  color: var(--fl-text-3);
+  font-size: 0.9375rem;
+}
+.fl-wordmark {
+  position: relative;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--fl-edge);
+  overflow: hidden;
+  white-space: nowrap;
+  font: 600 clamp(64px, 17.4vw, 236px) / 0.8 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.07em;
+  /* The variable font's glyphs overlap inside (F, W...). Painting the fill over a 2px stroke hides
+     the inner half of every stroke, overlaps included, and leaves a clean 1px outline outside. */
+  color: var(--fw-bg);
+  -webkit-text-stroke: 2px rgb(235 246 240 / 0.3);
+  paint-order: stroke fill;
+  user-select: none;
+}
+.fl-foot-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.625rem;
+  padding-block: 1rem 1.5rem;
+  border-top: 1px solid var(--fl-edge);
+  color: var(--fl-text-3);
+  font-size: 0.875rem;
+}
+
+/* ---------- Inner page head ---------- */
+.fl-page-head {
+  position: relative;
+  padding: 4rem 0 3rem;
+  overflow: hidden;
+}
+.fl .fl-page-head {
+  margin-top: -4.5rem;
+  padding-top: 9rem;
+  padding-bottom: 4rem;
+}
+.fl-page-head::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -200px;
+  translate: -50% 0;
+  width: 1100px;
+  height: 600px;
+  background: conic-gradient(from 180deg at 50% 0, transparent 150deg, color-mix(in srgb, var(--fl-light) 14%, transparent) 180deg, transparent 210deg);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.fl-page-head h1 {
+  position: relative;
+  font-family: var(--fl-font);
+  font-size: clamp(2.75rem, 1rem + 5vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.fl-page-head .fl-lede {
+  position: relative;
+  margin-top: 1.125rem;
+}
+.fl-page-body {
+  padding-bottom: 7rem;
+}
+.fl-h2s {
+  font-size: clamp(1.875rem, 1rem + 2.2vw, 2.75rem);
+}
+
+/* ---------- Sign in and sign up: lit doorway ---------- */
+.fl-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.fl-auth-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: max(3rem, env(safe-area-inset-top)) clamp(1.5rem, 5vw, 4.5rem) 3rem;
+  border-right: 1px solid var(--fl-edge);
+  overflow: hidden;
+}
+.fl-auth-side::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  top: -30%;
+  width: 120%;
+  height: 130%;
+  background: conic-gradient(from 160deg at 30% 0, transparent 0deg, rgb(238 248 242 / 0.16) 20deg, transparent 50deg);
+  filter: blur(10px);
+  pointer-events: none;
+  animation: fl-glow 1.4s 0.2s both ease-out;
+}
+.fl-auth-side h1 {
+  position: relative;
+  font-size: clamp(2.75rem, 1rem + 4vw, 4.5rem);
+  letter-spacing: -0.045em;
+}
+.fl-auth-side .fl-lede {
+  position: relative;
+  margin-top: 1.125rem;
+}
+.fl-auth-list {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  max-width: 26rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-auth-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+.fl-auth-list svg {
+  flex: none;
+  color: var(--fl-hi);
+}
+.fl-auth-main {
+  display: grid;
+  place-items: center;
+  padding: 3rem clamp(1.25rem, 4vw, 3.5rem) max(3rem, env(safe-area-inset-bottom));
+}
+.fl-auth-card {
+  width: min(28rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2rem);
+  border-radius: 1.75rem;
+}
+.fl-auth-card h2 {
+  font-size: 1.75rem;
+}
+.fl-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.5rem;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  border: 1px solid var(--fl-edge);
+}
+.fl-seg a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border-radius: 999px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--fl-text-2);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.fl-seg a[aria-current='page'] {
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+}
+.fl-fine {
+  font-size: 0.8125rem;
+  color: var(--fl-text-3);
+}
+.fl-fine a {
+  color: var(--fl-text-2);
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
+.fl-auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.875rem;
+  color: var(--fl-text-3);
+}
+.fl-auth-links a {
+  color: var(--fl-text-2);
+  text-underline-offset: 3px;
+}
+
+/* ---------- Guide ---------- */
+.fl-g-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-g-grid .fl-spot {
+  min-height: 0;
+  scroll-margin-top: 6rem;
+}
+.fl-g-grid .fl-wide {
+  grid-column: 1 / -1;
+}
+.fl-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 0.5rem 0 0;
+}
+.fl-three > div {
+  padding: 1.125rem;
+  font-size: 0.9375rem;
+  color: var(--fl-text-2);
+}
+.fl-three dt,
+.fl-three b {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--fl-text);
+  font-weight: 600;
+}
+.fl-three dd {
+  margin: 0;
+}
+.fl-tip {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.875rem;
+  background: var(--fl-glass);
+  font-size: 0.875rem;
+  color: var(--fl-text-2);
+}
+.fl-tip svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--fl-hi);
+}
+.fl-steps-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.fl-steps-nav a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--fl-edge);
+  color: var(--fl-text-2);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.fl-steps-nav a:hover {
+  color: var(--fl-text);
+  background: var(--fl-glass);
+}
+.fl-n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--fl-light);
+  color: var(--fl-on-light);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.fl-steps-nav a {
+  gap: 0.5rem;
+  padding-left: 0.375rem;
+}
+.fl-steps-nav .fl-n {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.75rem;
+}
+.fl-g-grid .fl-spot h2 {
+  font-weight: 600;
+  font-size: 1.3125rem;
+  letter-spacing: -0.02em;
+}
+.fl-g-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.125rem;
+  margin-bottom: 2.5rem;
+}
+.fl-g-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 1.75rem;
+}
+.fl-g-card h2 {
+  display: flex;
+  font-weight: 600;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+.fl-g-card p {
+  color: var(--fl-text-2);
+}
+.fl-g-tour .fl-btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.fl-g-install {
+  min-height: 0;
+  margin-top: 1.125rem;
+}
+.fl-g-install h2 {
+  font-weight: 600;
+  font-size: 1.3125rem;
+  letter-spacing: -0.02em;
+}
+.fl-g-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+/* Mock-up details used by the guide. */
+.fl-mute {
+  color: var(--fl-text-3);
+}
+.fl-new.fl-new-soon {
+  background: var(--fl-soon);
+}
+.fl-chat > div {
+  display: grid;
+  gap: 0.5rem;
+}
+.fl-limit {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.375rem 0;
+}
+.fl-limit-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fl-glass-2);
+  overflow: hidden;
+}
+.fl-limit-bar i {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fl-fresh);
+}
+.fl-notif {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: var(--fl-text-2);
+  font-size: 0.875rem;
+}
+.fl-notif img {
+  flex: none;
+  border-radius: 0.625rem;
+}
+.fl-notif b {
+  display: block;
+  color: var(--fl-text);
+  font-size: 0.9375rem;
+}
+/* The guide inside the app: same cards, a quieter head in the app's column. */
+.fl-page-head-app {
+  padding: 0.5rem 0 2rem;
+}
+.fl-page-head-app h1 {
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
+}
+:root:not(.dark) .fl-page-head-app::before {
+  display: none;
+}
+.fl-page-head-app + .fl-page-body {
+  padding-bottom: 1rem;
+}
+
+/* ---------- Legal hub ---------- */
+.fl-ldocs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-ldoc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  min-height: 20.5rem;
+  padding: 1.875rem;
+  border-radius: 1.625rem;
+  background: var(--fl-panel);
+  border: 1px solid var(--fl-edge);
+  text-decoration: none;
+  overflow: hidden;
+}
+/* The light strip along the top edge brightens on hover and focus. */
+.fl-ldoc::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  translate: -50% 0;
+  width: 60%;
+  height: 2px;
+  background: var(--fl-light);
+  box-shadow: 0 0 30px 8px rgb(238 248 242 / 0.35);
+  opacity: 0.5;
+  transition:
+    opacity 0.3s,
+    width 0.3s;
+}
+.fl-ldoc:hover::before,
+.fl-ldoc:focus-visible::before {
+  opacity: 1;
+  width: 80%;
+}
+.fl-ldoc .ic {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: var(--fl-glass-2);
+  color: var(--fl-hi);
+}
+.fl-ldoc h2 {
+  font-size: 1.875rem;
+}
+.fl-ldoc ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fl-text-2);
+}
+.fl-ldoc li {
+  display: flex;
+  gap: 0.625rem;
+}
+.fl-ldoc li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.65em;
+  border-radius: 50%;
+  background: var(--fl-fresh);
+}
+.fl-ldoc .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  font-weight: 600;
+}
+.fl-life {
+  margin-top: 2rem;
+  padding: clamp(1.375rem, 3vw, 2.25rem);
+}
+.fl-life-row,
+.fl-life-axis {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 8rem;
+  gap: 1.25rem;
+  align-items: center;
+}
+.fl-life-row {
+  padding: 1rem 0;
+  border-top: 1px solid var(--fl-edge);
+}
+.fl-life-axis + .fl-life-row {
+  border-top: 0;
+}
+.fl-life-row > span {
+  color: var(--fl-text-2);
+}
+.fl-track {
+  position: relative;
+  height: 10px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.06);
+}
+.fl-track i {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--w);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--fl-glow), var(--fl-light));
+  box-shadow: 0 0 18px rgb(132 221 99 / 0.45);
+  transform-origin: left;
+  animation: fl-grow 1.2s 0.2s both cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.fl-track.inf i {
+  width: 100%;
+  background: linear-gradient(90deg, var(--fl-glow), rgb(238 248 242 / 0.08));
+}
+@keyframes fl-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.fl-life-row b {
+  font: 400 2.125rem/1 var(--fl-serif);
+  text-align: right;
+}
+.fl-life-axis {
+  color: var(--fl-text-3);
+  font-size: 0.8125rem;
+}
+.fl-life-axis div {
+  display: flex;
+  justify-content: space-between;
+}
+.fl-ctrl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 1.125rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-ctrl > li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.25rem;
+  color: var(--fl-text-2);
+  font-size: 0.9375rem;
+}
+.fl-ctrl svg {
+  color: var(--fl-hi);
+}
+.fl-ctrl a {
+  margin-top: auto;
+  color: var(--fl-text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Legal documents: reading column with a glowing contents rail ---------- */
+.fl-doc-grid {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+.fl-toc {
+  position: sticky;
+  top: 6.5rem;
+  max-height: calc(100dvh - 8rem);
+  overflow-y: auto;
+}
+.fl-toc ol {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0 0 0 1.125rem;
+  list-style: none;
+  border-left: 2px solid var(--fl-edge);
+}
+/* The rail's lit part sits next to the section you are reading (top and height set by the page). */
+.fl-rail {
+  position: absolute;
+  left: -2px;
+  top: var(--rail-top, 0);
+  width: 2px;
+  height: var(--rail-h, 2.5rem);
+  background: var(--fl-glow);
+  box-shadow: 0 0 12px var(--fl-glow);
+  transition:
+    top 0.3s,
+    height 0.3s;
+}
+.fl-toc a {
+  display: block;
+  padding: 0.4rem 0;
+  color: var(--fl-text-3);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.fl-toc a:hover {
+  color: var(--fl-text);
+}
+.fl-toc a[aria-current='true'] {
+  color: var(--fl-text);
+  font-weight: 600;
+}
+.fl-toc-more {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fl-edge);
+}
+.fl-toc-more a,
+.fl-toc-more button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fl-hi);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fl-reading {
+  max-width: 45rem;
+}
+.fl-short {
+  margin-bottom: 2.5rem;
+  padding: 1.625rem 1.75rem;
+}
+.fl-short h2 {
+  font-size: 1.625rem;
+}
+.fl-short ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fl-short li {
+  display: flex;
+  gap: 0.75rem;
+  color: var(--fl-text-2);
+}
+.fl-short li svg {
+  flex: none;
+  margin-top: 0.25rem;
+  color: var(--fl-hi);
+}
+.fl-short > p {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--fl-text-3);
+}
+.fl-reading > section:not(.fl-short) {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--fl-edge);
+  scroll-margin-top: 6rem;
+}
+.fl-reading > section:not(.fl-short) h2 {
+  font-size: 1.75rem;
+}
+.fl-reading .fl-body {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  color: var(--fl-text-2);
+}
+.fl-reading .fl-body ul {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.fl-reading .fl-body li::marker {
+  color: var(--fl-text-3);
+}
+.fl-reading .fl-body strong {
+  color: var(--fl-text);
+}
+.fl-reading .fl-body table {
+  width: 100%;
+}
+.fl-other-docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+/* ===================================================================================== */
+/* Inside the app                                                                        */
+/* ===================================================================================== */
+.fl-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+/* Glass sidebar (default theme; the other themes keep their own sidebar). */
+:root:where(:not([data-theme])) .fl-app-side {
+  background: color-mix(in srgb, var(--fw-surface) 55%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+:root:where(:not([data-theme])) .fl-app-main::before {
+  content: '';
+  position: absolute;
+  right: 6%;
+  top: -340px;
+  width: 700px;
+  max-width: 100%;
+  height: 700px;
+  z-index: -1;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fw-fg) 7%, transparent), transparent);
+  pointer-events: none;
+}
+.fl-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.875rem;
+  padding: 0;
+  list-style: none;
+}
+.fl-stat {
+  position: relative;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--fl-panel);
+  border: 1px solid var(--fl-edge);
+  overflow: hidden;
+}
+.fl-stat::before {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  top: 0;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--c, transparent);
+  box-shadow: 0 0 14px 2px var(--c, transparent);
+}
+.fl-stat b {
+  display: block;
+  font: 400 2.625rem/1 var(--font-num);
+  font-variant-numeric: tabular-nums;
+  color: var(--fw-fg);
+}
+.fl-stat span {
+  color: var(--fw-fg-2);
+  font-size: 0.875rem;
+}
+.fl-shelves-wrap {
+  container-type: inline-size;
+}
+.fl-shelves {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+/* Side by side once the list area is about 1000px wide. A container query in rem, unlike a media
+   query, grows with the Text size setting, so large text keeps one roomy column. */
+@container (min-width: 62rem) {
+  .fl-shelves.cols {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  }
+}
+.fl-shelfcol {
+  position: relative;
+  container-type: inline-size;
+  border-radius: calc(var(--radius-card) * 1.35);
+  background: var(--fw-surface);
+  border: 1px solid var(--fw-line);
+  overflow: hidden;
+}
+/* The lit edge: a strip of the status color along the top. */
+.fl-shelfcol::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--c);
+  box-shadow: 0 0 24px 4px var(--c);
+  opacity: 0.8;
+}
+.fl-shelfcol h2 .n {
+  font: 400 1.625rem/1 var(--font-num);
+  color: var(--fw-fg);
+}
+
+/* ===================================================================================== */
+/* Narrow screens                                                                        */
+/* ===================================================================================== */
+@media (max-width: 960px) {
+  .fl-nav {
+    display: none;
+  }
+  .fl-hero-grid,
+  .fl-calc,
+  .fl-faq-grid,
+  .fl-auth,
+  .fl-doc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-fridge {
+    height: 480px;
+  }
+  .fl-spot-grid,
+  .fl-figs,
+  .fl-strip,
+  .fl-g-grid,
+  .fl-g-intro,
+  .fl-ldocs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--fl-edge);
+  }
+  .fl-panel:last-child {
+    border-bottom: 0;
+  }
+  .fl-calc-in {
+    border-right: 0;
+    border-bottom: 1px solid var(--fl-edge);
+  }
+  .fl-pipe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fl-pipe::before,
+  .fl-token {
+    display: none;
+  }
+  .fl-promises,
+  .fl-three,
+  .fl-ctrl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fl-final-in {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-final-in::before,
+  .fl-closing {
+    display: none;
+  }
+  .fl-foot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fl-foot-grid > *:first-child {
+    grid-column: 1 / -1;
+    padding-right: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--fl-edge);
+  }
+  .fl-foot-grid > *:nth-child(2) {
+    padding-left: 0;
+  }
+  .fl-auth-side {
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--fl-edge);
+  }
+  .fl-auth-side h1 {
+    font-size: clamp(2.25rem, 1rem + 5vw, 3rem);
+  }
+  .fl-auth-list {
+    display: none;
+  }
+  .fl-toc {
+    position: static;
+    max-height: none;
+  }
+  .fl-life-row,
+  .fl-life-axis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .fl-life-axis > :first-child,
+  .fl-life-axis > :last-child {
+    display: none;
+  }
+  .fl-life-row b {
+    text-align: left;
+  }
+  .fl-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .fl-lanes {
+    --lane-cols: 2;
+  }
+}
+@media (max-width: 480px) {
+  .fl-lanes {
+    --lane-cols: 1;
+  }
+}
+@media (max-width: 600px) {
+  .fl-stats {
+    gap: 0.625rem;
+  }
+  .fl-stat {
+    padding: 0.75rem 1rem;
+  }
+  .fl-stat b {
+    font-size: 2.125rem;
+  }
+  /* Contents in two columns, so the policy starts sooner on a phone. */
+  .fl-toc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .fl-rail {
+    display: none;
+  }
+  .fl-toc a {
+    font-size: 0.875rem;
+  }
+  .fl-brand span {
+    display: none;
+  }
+  .fl-brand {
+    margin-right: 0.25rem;
+  }
+  .fl-fridge {
+    height: 420px;
+  }
+  .fl-food {
+    font-size: 12px;
+    padding: 7px 10px 7px 9px;
+  }
+  .fl-food small {
+    display: none;
+  }
+  .fl-recs,
+  .fl-pipe,
+  .fl-promises,
+  .fl-three,
+  .fl-ctrl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-foot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl-foot-grid > * {
+    padding: 1.5rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--fl-edge);
+  }
+  .fl-foot-grid > *:last-child {
+    border-bottom: 0;
+  }
+  .fl-mc {
+    width: 15.5rem;
+  }
+  .fl-segs {
+    gap: 2px;
+  }
+  .fl-segs i {
+    height: 14px;
+  }
+  .fl-lock {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+  .fl-lock .ic {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .fl-lock > small {
+    display: none;
+  }
+  /* The pipeline becomes a vertical path: small nodes on a line, text beside them. */
+  .fl-pipe {
+    gap: 1.25rem;
+  }
+  .fl-pipe::before {
+    display: block;
+    left: calc(2rem - 1px);
+    right: auto;
+    top: 1rem;
+    bottom: 1rem;
+    width: 2px;
+    height: auto;
+  }
+  .fl-stage {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+  .fl-node {
+    grid-row: span 2;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1.125rem;
+  }
+  .fl-node svg {
+    width: 24px;
+    height: 24px;
+  }
+  .fl-stage h3 {
+    margin-top: 0.4rem;
+  }
+}
+
+/* ===================================================================================== */
+/* Reduced motion (system setting or Settings > Appearance): every effect shows its       */
+/* final, still state.                                                                    */
+/* ===================================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html:has(.fl-page) {
+    scroll-behavior: auto;
+  }
+  .fl *,
+  .fl *::before,
+  .fl *::after,
+  .fl-spot::before,
+  .fl-track i {
+    animation: none !important;
+    transition: none !important;
+  }
+  .fl-token {
+    display: none;
+  }
+  .fl-lane {
+    display: grid;
+    grid-template-columns: repeat(var(--lane-cols), minmax(0, 1fr));
+    width: auto;
+  }
+  .fl-mc {
+    width: auto;
+  }
+  .fl-lane .fl-dup {
+    display: none;
+  }
+  .fl-lanes {
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: max(4vw, 18px);
+  }
+}
+:root[data-motion='reduce']:has(.fl-page) {
+  scroll-behavior: auto;
+}
+:root[data-motion='reduce'] .fl *,
+:root[data-motion='reduce'] .fl *::before,
+:root[data-motion='reduce'] .fl *::after,
+:root[data-motion='reduce'] .fl-track i {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-motion='reduce'] .fl-token {
+  display: none;
+}
+:root[data-motion='reduce'] .fl-lane {
+  display: grid;
+  grid-template-columns: repeat(var(--lane-cols), minmax(0, 1fr));
+  width: auto;
+}
+:root[data-motion='reduce'] .fl-mc {
+  width: auto;
+}
+:root[data-motion='reduce'] .fl-lane .fl-dup {
+  display: none;
+}
+:root[data-motion='reduce'] .fl-lanes {
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding-inline: max(4vw, 18px);
+}
+
+/* ===================================================================================== */
+/* Print (the legal documents have a "Print or save as PDF" button)                      */
+/* ===================================================================================== */
+@media print {
+  html:has(.fl-page) {
+    background: #fff;
+  }
+  .fl {
+    color-scheme: light;
+    --fw-bg: #fff;
+    --fw-fg: #000;
+    --fw-fg-2: #222;
+    --fw-fg-3: #444;
+    --fl-text: #000;
+    --fl-text-2: #222;
+    --fl-text-3: #444;
+    --fl-hi: #000;
+    --fl-edge: #bbb;
+    --fl-glass: transparent;
+    background: #fff;
+    color: #000;
+  }
+  .fl .fl-top,
+  .fl .fl-foot,
+  .fl .fl-toc,
+  .fl .fl-sticky,
+  .fl .fl-other-docs {
+    display: none;
+  }
+  .fl .fl-page-head {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .fl .fl-page-head::before {
+    display: none;
+  }
+  .fl .fl-doc-grid {
+    display: block;
+  }
+  .fl .fl-reading {
+    max-width: none;
+  }
+  .fl .fl-glass {
+    backdrop-filter: none;
+  }
+  .fl .fl-reading h2 {
+    break-after: avoid;
+  }
+}

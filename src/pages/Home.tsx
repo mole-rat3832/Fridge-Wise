@@ -1,204 +1,124 @@
 import {
   ArrowRight,
-  BookOpen,
   Camera,
-  ChefHat,
-  ChevronDown,
   Download,
+  Eye,
   FileClock,
   Gauge,
   Lock,
-  MousePointerClick,
   Palette,
+  Plus,
   Search,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Undo2,
-  UserPlus,
+  Users,
   WifiOff,
+  type LucideIcon,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode, type RefObject } from 'react';
-import { Link } from 'react-router-dom';
-import { ActionTabs } from '../components/home/ActionTabs';
-import { HeroDemo, type DemoStats } from '../components/home/HeroDemo';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { OpenFridge } from '../components/home/OpenFridge';
 import { SavingsCalculator } from '../components/home/SavingsCalculator';
+import { Spotlights } from '../components/home/Spotlights';
+import { useScrollLit } from '../hooks/useFridgeLight';
 import { useCountUp, useInView } from '../hooks/useInView';
 import { prefersReducedMotion } from '../hooks/useTypewriter';
-import { formatMoney } from '../lib/format';
 import { useAuth } from '../state/auth';
 
-// The public homepage. Built to be played with: a working mini kitchen in the hero, demos you
-// can tap through, and a calculator, so visitors feel the app before they sign up.
+// The public homepage, in the Fridge Light style: a dark kitchen, an open fridge, and light falling on
+// the one thing that matters. Effects are plain CSS and React; each has a still state for reduced motion.
 const SOURCE_URL = 'https://news.un.org/en/node/1148036';
 
-function Section({ id, eyebrow, title, intro, children, tint }: { id?: string; eyebrow?: string; title: string; intro?: ReactNode; children: ReactNode; tint?: boolean }) {
+function Cta({ signedIn, label = 'Start free' }: { signedIn: boolean; label?: string }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className={`scroll-mt-16 ${tint ? 'bg-tint' : ''}`}>
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <div className="scroll-reveal max-w-2xl">
-          {eyebrow && <p className="text-sm font-bold uppercase tracking-wide text-fg-2">{eyebrow}</p>}
-          <h2 id={id ? `${id}-title` : undefined} className="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
-            {title}
-          </h2>
-          {intro && <p className="mt-3 text-lg text-fg-2">{intro}</p>}
-        </div>
-        <div className="mt-8 sm:mt-10">{children}</div>
-      </div>
-    </section>
-  );
-}
-
-function CtaButton({ signedIn, className = '', label }: { signedIn: boolean; className?: string; label?: string }) {
-  return (
-    <Link to={signedIn ? '/' : '/signup'} className={`btn btn-primary group min-h-12 px-5 text-base ${className}`}>
-      {signedIn ? 'Open your kitchen' : (label ?? 'Start free')}
-      <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
+    <Link to={signedIn ? '/' : '/signup'} className="fl-btn fl-btn-light">
+      {signedIn ? 'Open your kitchen' : label} <ArrowRight size={18} aria-hidden />
     </Link>
   );
 }
 
-function Hero({ signedIn, locale, heroRef }: { signedIn: boolean; locale: string; heroRef: RefObject<HTMLElement | null> }) {
-  const [stats, setStats] = useState<DemoStats>({ saved: 0, wasted: 0, actions: 0 });
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const canTilt = useRef(false);
-  useEffect(() => {
-    canTilt.current = window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches && !prefersReducedMotion();
-  }, []);
-  const onStats = useCallback((s: DemoStats) => setStats(s), []);
-
-  function onMove(e: PointerEvent<HTMLElement>) {
-    if (!canTilt.current) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    setTilt({ x: ((e.clientX - r.left) / r.width - 0.5) * 2, y: ((e.clientY - r.top) / r.height - 0.5) * 2 });
-  }
-
-  function toDemo() {
-    document.getElementById('demo')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
-  }
-
+function Hero({ signedIn, heroRef }: { signedIn: boolean; heroRef: RefObject<HTMLElement | null> }) {
   return (
-    <section ref={heroRef} className="relative isolate overflow-clip" onPointerMove={onMove} onPointerLeave={() => setTilt({ x: 0, y: 0 })}>
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="demo-drift absolute -right-24 -top-32 h-[28rem] w-[28rem] rounded-full bg-lime/30 blur-3xl" />
-        <div className="demo-drift absolute -bottom-40 -left-24 h-[24rem] w-[24rem] rounded-full bg-leaf/25 blur-3xl [animation-delay:-7s]" />
-        <div className="absolute inset-0 opacity-[0.35] [background-image:radial-gradient(var(--fw-line)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-      </div>
-
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 sm:pt-12 lg:grid-cols-[1fr_22rem] lg:gap-16 lg:pb-20 lg:pt-16">
-        <div className="min-w-0 max-w-xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-semibold text-fg-2 backdrop-blur animate-rise sm:text-sm">
-            <Sparkles size={15} aria-hidden className="text-fg" /> Free beta · Built for a school AI competition
-          </p>
-          <h1 className="mt-5 text-[2.4rem] font-extrabold leading-[1.04] tracking-tight animate-rise [animation-delay:80ms] sm:text-5xl lg:text-[3.5rem]">
-            Use the food you buy <span className="rounded-lg bg-lime px-1.5 text-ink [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">before it goes bad.</span>
+    <section ref={heroRef} className="fl-hero" aria-labelledby="hero-title">
+      <div className="fl-wrap fl-hero-grid">
+        <div>
+          <h1 id="hero-title">
+            Know what's in your fridge <span>before you open it.</span>
           </h1>
-          <p className="mt-5 text-lg text-fg-2 animate-rise [animation-delay:160ms] sm:text-xl">
-            Snap a grocery receipt and FridgeWise tracks every item, warns you before anything expires and turns what is left into dinner ideas.
+          <p className="fl-lede">
+            Scan a grocery receipt and FridgeWise keeps the list for you. It tells you, the morning it matters, what to use first, and turns it into dinner.
           </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3 animate-rise [animation-delay:240ms]">
-            <CtaButton signedIn={signedIn} label="Start free, it takes a minute" />
-            <button type="button" className="btn btn-secondary min-h-12 px-5 text-base lg:hidden" onClick={toDemo}>
-              <MousePointerClick size={18} aria-hidden data-anim="pop" /> Try the live demo
-            </button>
+          <div className="fl-hero-cta">
+            <Cta signedIn={signedIn} />
+            <a className="fl-btn" href="#features">
+              See how it works
+            </a>
           </div>
           {!signedIn && (
-            <p className="mt-3 text-sm text-fg-2 animate-rise [animation-delay:300ms]">
-              Already have an account?{' '}
-              <Link to="/signin" className="font-semibold text-fg underline underline-offset-2">
-                Sign in
-              </Link>
+            <p className="fl-hero-signin">
+              Already have an account? <Link to="/signin">Sign in</Link>
             </p>
           )}
-
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-fg-2 animate-rise [animation-delay:340ms]">
+          <ul className="fl-proof">
             {(
               [
                 [ShieldCheck, 'No ads or trackers'],
-                [Smartphone, 'Phone, tablet and computer'],
+                [Smartphone, 'Installs on any device'],
                 [WifiOff, 'Opens offline'],
               ] as const
             ).map(([Icon, text]) => (
-              <li key={text} className="flex items-center gap-1.5">
-                <Icon size={16} aria-hidden className="text-fg" /> {text}
+              <li key={text}>
+                <Icon size={17} aria-hidden /> {text}
               </li>
             ))}
           </ul>
-
-          {/* The hook: once someone plays with the demo, show what they just did. */}
-          <div className="mt-6 lg:min-h-[5.5rem]" aria-live="polite">
-            {stats.actions > 0 ? (
-              <div key={stats.saved > 0 ? 'saved' : 'played'} className="card flex flex-wrap items-center gap-3 border-accent p-4 shadow-lg animate-pop">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-ink" aria-hidden>
-                  <Sparkles size={20} />
-                </span>
-                <p className="min-w-0 flex-1 text-sm">
-                  {stats.saved > 0 ? (
-                    <>
-                      <strong className="text-base">You just saved {formatMoney(stats.saved, locale)}</strong> in a few taps of a demo. Imagine your real kitchen,
-                      every week.
-                    </>
-                  ) : (
-                    <>
-                      <strong className="text-base">That's FridgeWise.</strong> Your real kitchen works just like this, with reminders and recipes on top.
-                    </>
-                  )}
-                </p>
-                <CtaButton signedIn={signedIn} label="Save it for real" className="min-h-11 text-sm" />
-              </div>
-            ) : (
-              <p className="hidden items-center gap-2 text-sm text-fg-2 lg:flex">
-                <MousePointerClick size={16} aria-hidden className="float-loop motion-loop" /> The phone is live. Tap ✓, scan the receipt or try a command.
-              </p>
-            )}
-          </div>
         </div>
-
-        <div id="demo" className="relative mx-auto w-full max-w-[21rem] scroll-mt-24 animate-rise [animation-delay:200ms] [perspective:1400px] lg:max-w-none">
-          <div className="transition-transform duration-300 ease-out" style={{ transform: `rotateY(${tilt.x * 5}deg) rotateX(${-tilt.y * 4}deg)` }}>
-            <HeroDemo onStats={onStats} locale={locale} />
-          </div>
-          <p className="pointer-events-none absolute -top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-bold text-white shadow-lg dark:bg-white dark:text-ink" aria-hidden>
-            <span className="relative flex h-2 w-2">
-              <span className="motion-loop absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-            </span>
-            Live demo, try it
-          </p>
-        </div>
+        <OpenFridge />
       </div>
     </section>
   );
 }
 
-function StatsBand() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.4);
+const LIT = "Most wasted food is thrown out at home: 60% of it. That's 79 kg per person, every year. Not on purpose. It was just forgotten at the back of the fridge.";
+const LIT_HI = new Set(['60%', '79', 'kg']);
+
+function Problem() {
+  const words = LIT.split(' ');
+  const [litRef, lit] = useScrollLit<HTMLParagraphElement>(words.length);
+  const [ref, inView] = useInView<HTMLUListElement>(0.4);
   const tonnes = useCountUp(1.05, inView, 1100);
   const share = useCountUp(60, inView, 1100);
   const kg = useCountUp(79, inView, 1100);
-  const stats = [
-    { big: `${tonnes.toFixed(2)} billion t`, text: 'of food wasted in 2022, about a fifth of all food available to consumers' },
-    { big: `${Math.round(share)}%`, text: 'of it thrown away at home, more than shops and restaurants combined' },
-    { big: `${Math.round(kg)} kg`, text: 'wasted per person every year at home, on average' },
+  const figs = [
+    { big: `${tonnes.toFixed(2)} bn t`, text: 'of food wasted in 2022, a fifth of everything available to shoppers.' },
+    { big: `${Math.round(share)}%`, text: 'of it in homes, more than shops and restaurants combined.' },
+    { big: `${Math.round(kg)} kg`, text: 'per person, per year, at home, on average.' },
   ];
   return (
-    <section aria-labelledby="why-title" className="bg-ink text-white">
-      <div ref={ref} className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-14">
-        <h2 id="why-title" className="max-w-2xl text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Most wasted food is thrown away at home. Usually because it was forgotten.
+    <section className="fl-band" aria-labelledby="why-title">
+      <div className="fl-wrap">
+        <h2 id="why-title" className="sr-only">
+          Why it matters
         </h2>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-          {stats.map((s) => (
-            <li key={s.text} className="border-l-2 border-lime pl-4">
-              <p className="text-3xl font-extrabold tabular-nums tracking-tight text-lime sm:text-4xl">{s.big}</p>
-              <p className="mt-1 text-white/80">{s.text}</p>
+        <p ref={litRef} className="fl-lit">
+          {words.map((w, i) => (
+            <span key={i}>
+              <span className={`w ${i < lit ? 'on' : ''} ${LIT_HI.has(w.replace(/[.,:]$/, '')) ? 'hi' : ''}`}>{w}</span>{' '}
+            </span>
+          ))}
+        </p>
+        <ul ref={ref} className="fl-figs">
+          {figs.map((f) => (
+            <li key={f.text} className="fl-fig fl-glass">
+              <b>{f.big}</b>
+              <p>{f.text}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-white/70">
+        <p className="fl-src">
           Source:{' '}
-          <a href={SOURCE_URL} className="underline underline-offset-2 hover:text-white" rel="noopener">
+          <a href={SOURCE_URL} rel="noopener">
             UNEP Food Waste Index Report 2024
           </a>
         </p>
@@ -207,77 +127,185 @@ function StatsBand() {
   );
 }
 
+/** Getting started: a three-panel strip. Each panel is a small lit scene with a speech bubble. */
 function Steps({ signedIn }: { signedIn: boolean }) {
-  const steps = [
-    { icon: UserPlus, title: 'Create a free account', text: 'Email and password, then three quick questions. About a minute.' },
-    { icon: Camera, title: 'Scan your next receipt', text: 'Every item lands in your kitchen with its expiration date. Check it, confirm it.' },
-    { icon: ChefHat, title: 'Use it before it goes', text: 'Morning reminders, recipes for what is expiring, and a running total of what you saved.' },
+  const panels: Array<{ title: string; text: string; said: string; tint: string; art: ReactNode }> = [
+    {
+      title: 'Sign up',
+      text: 'Email, password and three quick questions.',
+      said: '"Email, password, done?"',
+      tint: '#84dd63',
+      art: (
+        <svg width="104" height="132" viewBox="0 0 104 132" fill="none" stroke="#eef8f2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="8" y="4" width="88" height="140" rx="16" fill="rgb(238 248 242 / .06)" />
+          <path d="M40 16h24" />
+          <rect x="22" y="44" width="60" height="12" rx="6" fill="#84dd63" stroke="none" />
+          <rect x="22" y="66" width="60" height="12" rx="6" />
+          <rect x="22" y="88" width="60" height="16" rx="8" fill="#eef8f2" stroke="none" />
+        </svg>
+      ),
+    },
+    {
+      title: 'Scan a receipt',
+      text: 'Check every line, then confirm.',
+      said: '"Snap. All 14 items, sorted."',
+      tint: '#ffd166',
+      art: (
+        <svg width="112" height="136" viewBox="0 0 112 136" fill="none" stroke="#eef8f2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 6h80v124l-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6z" fill="rgb(238 248 242 / .06)" />
+          <path d="M30 30h52M30 46h36M30 62h46M30 78h30M30 94h42" />
+          <path d="M4 58h104" stroke="#84dd63" strokeWidth="3" style={{ filter: 'drop-shadow(0 0 6px #84dd63)' }} />
+        </svg>
+      ),
+    },
+    {
+      title: 'Use it up',
+      text: 'Reminders, recipes, and a running "saved" total.',
+      said: '"Spinach tonight, then."',
+      tint: '#ff7a5c',
+      art: (
+        <svg width="150" height="100" viewBox="0 0 150 100" fill="none" stroke="#eef8f2" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="75" cy="72" rx="66" ry="22" fill="rgb(238 248 242 / .06)" />
+          <path d="M30 68c8-24 82-24 90 0" fill="#84dd63" fillOpacity=".85" stroke="#84dd63" />
+          <circle cx="60" cy="56" r="8" fill="#ff7a5c" stroke="none" />
+          <circle cx="90" cy="54" r="7" fill="#ffd166" stroke="none" />
+          <path d="M120 20c6 8 6 16 0 24M132 14c6 10 6 22 0 32" stroke="rgb(238 248 242 / .5)" />
+        </svg>
+      ),
+    },
   ];
   return (
-    <>
-      <ol className="relative grid gap-6 md:grid-cols-3">
-        <span className="absolute left-[16.6%] right-[16.6%] top-7 hidden border-t-2 border-dashed border-line md:block" aria-hidden />
-        {steps.map((s, i) => {
-          const Icon = s.icon;
-          return (
-            <li key={s.title} className="scroll-reveal relative flex gap-4 md:flex-col md:items-center md:text-center">
-              <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent text-on-accent shadow-md">
-                <Icon size={24} aria-hidden />
-                <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-ink text-xs font-extrabold text-white ring-2 ring-bg">
-                  {i + 1}
-                </span>
-              </span>
-              <div>
-                <h3 className="text-lg font-bold">
-                  <span className="sr-only">Step {i + 1}: </span>
-                  {s.title}
-                </h3>
-                <p className="mt-1 text-fg-2">{s.text}</p>
+    <section className="fl-band fl-band-tight" aria-labelledby="steps-title">
+      <div className="fl-wrap">
+        <h2 id="steps-title" className="fl-h2">
+          Three panels. One minute.
+        </h2>
+        <ol className="fl-strip fl-glass">
+          {panels.map((p, i) => (
+            <li key={p.title} className="fl-panel">
+              <div className="fl-scene" style={{ '--c': p.tint } as CSSProperties}>
+                <span className="fl-speech">{p.said}</span>
+                <span aria-hidden>{p.art}</span>
               </div>
+              <span className="fl-panel-n">Panel {i + 1}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
             </li>
-          );
-        })}
-      </ol>
-      <div className="mt-8 flex flex-wrap gap-3 md:justify-center">
-        <CtaButton signedIn={signedIn} />
-        <Link to="/guide" className="btn btn-secondary min-h-12 px-5 text-base">
-          <BookOpen size={18} aria-hidden data-anim="wiggle" /> Read the full guide
-        </Link>
+          ))}
+        </ol>
+        <div className="fl-hero-cta">
+          <Cta signedIn={signedIn} />
+          <Link to="/guide" className="fl-btn">
+            Read the full guide
+          </Link>
+        </div>
       </div>
-    </>
+    </section>
   );
 }
 
-const MORE: Array<[typeof Search, string, string]> = [
-  [Search, 'Do I have it?', 'Check your kitchen from the store, even offline'],
-  [Undo2, 'Undo anything', 'Every change, AI or yours, can be undone'],
-  [FileClock, 'Item history', 'See what changed, when, and who changed it'],
-  [Palette, '8 themes, 6 fonts', 'Dark green, Mono, larger text, wider spacing'],
-  [Download, 'Your data, exportable', 'Download items and history as CSV'],
-  [Smartphone, 'Installs like an app', 'Home screen icon, full screen, notifications'],
-  [Gauge, 'Fair daily limits', '40 scans and 60 AI requests a day, free'],
-  [Lock, 'Private by design', 'Only you can see your kitchen'],
+const LANES: Array<Array<[LucideIcon, string, string]>> = [
+  [
+    [Search, 'Do I have it?', 'Check your kitchen from the store, even offline.'],
+    [Undo2, 'Undo anything', 'Every change, AI or yours.'],
+    [FileClock, 'Item history', 'What changed, when, and who.'],
+    [Users, 'Shared kitchens', 'One live list for the household.'],
+  ],
+  [
+    [Palette, '8 themes, 6 fonts', 'Dark green, Mono, bigger text.'],
+    [Download, 'Export as CSV', 'Items and history, any time.'],
+    [Smartphone, 'Installs like an app', 'Home screen, full screen, notifications.'],
+    [Gauge, 'Fair daily limits', '40 scans and 60 AI requests a day.'],
+  ],
 ];
 
+function More() {
+  return (
+    <section className="fl-band fl-band-tight" aria-labelledby="more-title">
+      <div className="fl-wrap">
+        <h2 id="more-title" className="fl-h2">
+          And the small things that make it stick.
+        </h2>
+      </div>
+      <div className="fl-lanes">
+        {LANES.map((lane, li) => (
+          <ul key={li} className={`fl-lane ${li === 1 ? 'rev' : ''}`}>
+            {/* Each lane is drawn twice so it can loop; the copy is hidden from screen readers. */}
+            {[0, 1].map((copy) =>
+              lane.map(([Icon, title, text]) => (
+                <li key={`${copy}-${title}`} className={`fl-mc ${copy ? 'fl-dup' : ''}`} aria-hidden={copy ? true : undefined}>
+                  <Icon size={24} aria-hidden />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              )),
+            )}
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Trust() {
+  const stages: Array<[LucideIcon, string, string, boolean?]> = [
+    [Camera, 'AI reads', 'Structured output only, from a fixed schema.'],
+    [ShieldCheck, 'Checked', 'Validated; text in photos is data, never orders.'],
+    [Eye, 'You review', 'Every field previewed. Nothing saved yet.', true],
+    [Lock, 'Saved together', 'One transaction. Your own edits stay locked.'],
+    [Undo2, 'Undoable', 'Logged field by field. One tap reverts.'],
+  ];
+  return (
+    <section className="fl-band fl-band-tight" aria-labelledby="trust-title">
+      <div className="fl-wrap">
+        <h2 id="trust-title" className="fl-h2">
+          The AI never writes straight into your kitchen.
+        </h2>
+        <p className="fl-lede mt-4">Every change takes the same path, and you are the gate in the middle.</p>
+        <div className="fl-pipe" role="list">
+          <span className="fl-token" aria-hidden />
+          {stages.map(([Icon, title, text, you]) => (
+            <div key={title} role="listitem" className={`fl-stage ${you ? 'you' : ''}`}>
+              <div className="fl-node" aria-hidden>
+                <Icon size={30} />
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <ul className="fl-promises">
+          <li className="fl-glass">
+            <b>Private by default</b>Only you can see your kitchen.
+          </li>
+          <li className="fl-glass">
+            <b>Photos expire</b>Deleted after 30 days.
+          </li>
+          <li className="fl-glass">
+            <b>No delete button for the AI</b>It can't remove anything.
+          </li>
+          <li className="fl-glass">
+            <b>Yours to take</b>CSV export, full account deletion.{' '}
+            <Link to="/legal" className="font-semibold text-[var(--fl-text)] underline underline-offset-2">
+              Legal
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 const FAQ: Array<{ q: string; a: string }> = [
-  { q: 'Is FridgeWise free?', a: 'Yes. It is a beta built for a school AI competition, with no ads and no payments. To keep it free, each account gets 40 scans and 60 AI requests a day.' },
-  {
-    q: 'When do the daily limits reset?',
-    a: 'At midnight in your timezone, which you can change in Settings. The sidebar and Settings show how many scans and AI requests you have left; hover over a bar to see the exact reset time.',
-  },
+  { q: 'Is FridgeWise free?', a: "Yes. It's a beta built for a school AI competition, with no ads and no payments. Each account gets 40 scans and 60 AI requests a day." },
+  { q: 'When do the daily limits reset?', a: 'At midnight in your timezone.' },
+  { q: 'Why no notifications on my iPhone?', a: 'Add it to your Home Screen from Safari (iOS 16.4 or later), then turn on reminders in the installed app.' },
+  { q: 'Does it work offline?', a: 'It opens offline with your last saved list. Scanning and AI need a connection.' },
+  { q: 'Are the expiration dates exact?', a: 'Printed dates first, then USDA FoodKeeper, then an AI estimate. Trust the package and your senses.' },
   { q: 'Which devices does it work on?', a: 'Any modern browser on Android, iPhone and iPad, Windows, macOS and Linux. You can install it to your home screen or desktop like an app.' },
-  {
-    q: 'Why am I not getting notifications on my iPhone?',
-    a: 'Apple only allows web notifications for apps added to the Home Screen, on iOS 16.4 or later. Open FridgeWise in Safari, tap Share, then Add to Home Screen, and turn on reminders from the installed app.',
-  },
-  { q: 'Does it work offline?', a: 'The app opens without a connection and shows your last saved list, and "Do I have it?" works offline. Scanning, AI and changes need a connection.' },
   {
     q: 'Which AI does it use?',
     a: 'Google Gemini, called only from the server, never from your browser. It reads receipts and labels, understands plain-language updates and suggests recipes. It never changes anything without your OK.',
-  },
-  {
-    q: 'Are the expiration dates exact?',
-    a: 'FridgeWise uses the date printed on the package when there is one. Otherwise it estimates from the USDA FoodKeeper shelf-life table, then asks the AI. Estimates are a guide: always trust the package and your senses.',
   },
   {
     q: 'What happens to my data?',
@@ -285,22 +313,44 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
 ];
 
+function Faq() {
+  return (
+    <section className="fl-band fl-band-tight" id="faq" aria-labelledby="faq-title">
+      <div className="fl-wrap fl-faq-grid">
+        <div>
+          <h2 id="faq-title" className="fl-h2">
+            Questions, answered.
+          </h2>
+          <p className="fl-lede mt-4">
+            More in the <Link to="/guide">guide</Link>.
+          </p>
+        </div>
+        <div>
+          {FAQ.map((f, i) => (
+            <details key={f.q} className="fl-qa" open={i === 0}>
+              <summary>
+                {f.q}
+                <Plus size={20} aria-hidden />
+              </summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function StickyCta({ show, signedIn }: { show: boolean; signedIn: boolean }) {
   return (
-    <div
-      className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur transition-transform duration-300 lg:hidden ${
-        show ? 'translate-y-0' : 'pointer-events-none translate-y-full'
-      }`}
-      aria-hidden={!show}
-      data-testid="sticky-cta"
-    >
-      <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
-        <p className="min-w-0 text-sm">
-          <strong className="block">{signedIn ? 'Your kitchen is waiting' : 'Free, takes a minute'}</strong>
-          <span className="text-fg-2">{signedIn ? 'Pick up where you left off.' : 'No ads. No payments.'}</span>
+    <div className="fl-sticky" aria-hidden={!show} data-testid="sticky-cta">
+      <div>
+        <p className="min-w-0">
+          <strong>{signedIn ? 'Your kitchen is waiting' : 'Free, takes a minute'}</strong>
+          <span>{signedIn ? 'Pick up where you left off.' : 'No ads. No payments.'}</span>
         </p>
-        <Link to={signedIn ? '/' : '/signup'} className="btn btn-primary shrink-0" tabIndex={show ? 0 : -1}>
-          {signedIn ? 'Open app' : 'Start free'} <ArrowRight size={18} aria-hidden />
+        <Link to={signedIn ? '/' : '/signup'} className="fl-btn fl-btn-light fl-btn-sm shrink-0" tabIndex={show ? 0 : -1}>
+          {signedIn ? 'Open app' : 'Start free'} <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
     </div>
@@ -311,17 +361,25 @@ export function Home() {
   const { session } = useAuth();
   const signedIn = Boolean(session);
   const locale = typeof navigator !== 'undefined' ? navigator.language || 'en-US' : 'en-US';
+  const { hash } = useLocation();
   const heroRef = useRef<HTMLElement | null>(null);
   const finalRef = useRef<HTMLElement | null>(null);
   const [heroVisible, setHeroVisible] = useState(true);
   const [finalVisible, setFinalVisible] = useState(false);
 
   useEffect(() => {
-    document.title = 'FridgeWise: use the food you buy before it goes bad';
+    document.title = 'FridgeWise: know what is in your fridge before you open it';
     return () => {
       document.title = 'FridgeWise';
     };
   }, []);
+
+  // Links like /#calc from the other pages land on that section.
+  useEffect(() => {
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  }, [hash]);
 
   // Sticky sign-up bar on phones: shown once the hero is scrolled away, hidden at the final call to action.
   useEffect(() => {
@@ -339,116 +397,52 @@ export function Home() {
 
   return (
     <>
-      <Hero signedIn={signedIn} locale={locale} heroRef={heroRef} />
+      <Hero signedIn={signedIn} heroRef={heroRef} />
 
-      <StatsBand />
+      <Problem />
 
-      <Section id="features" eyebrow="See it in action" title="Built for real kitchens, not spreadsheets" intro="Tap through it. This is how the app works, minus the sign-up.">
-        <ActionTabs locale={locale} />
-      </Section>
-
-      <Section
-        id="savings"
-        tint
-        eyebrow="Your kitchen"
-        title="What is your food waste costing you?"
-        intro="Move the sliders. The money is your own estimate; the weight is the global average for homes."
-      >
-        <SavingsCalculator locale={locale} signedIn={signedIn} />
-      </Section>
-
-      <Section id="how" eyebrow="How it works" title="Up and running in a minute">
-        <Steps signedIn={signedIn} />
-      </Section>
-
-      <Section id="more" tint eyebrow="And a lot more" title="The details that make it stick">
-        <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-4">
-          {MORE.map(([Icon, title, text]) => (
-            <li key={title} className="card scroll-reveal group flex gap-3 p-4 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg">
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-ink transition-transform group-hover:-rotate-6 group-hover:scale-110"
-                aria-hidden
-              >
-                <Icon size={20} />
-              </span>
-              <div className="min-w-0">
-                <h3 className="font-bold">{title}</h3>
-                <p className="text-sm text-fg-2">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="trust" eyebrow="AI you stay in charge of" title="The AI suggests. You decide.">
-        <div className="grid gap-4 lg:grid-cols-2">
-          <ul className="card scroll-reveal space-y-4 p-5 sm:p-6">
-            {(
-              [
-                [ShieldCheck, 'Nothing is saved until you confirm. Every scan and every change is shown to you first.'],
-                [Undo2, 'Every AI change is logged field by field, and one tap undoes it.'],
-                [Lock, 'Fields you edit yourself are locked, so the AI never overwrites them.'],
-                [Sparkles, 'Text printed in photos is treated as data, never as instructions to the AI.'],
-              ] as const
-            ).map(([Icon, text]) => (
-              <li key={text} className="flex gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-tint" aria-hidden>
-                  <Icon size={18} />
-                </span>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="card scroll-reveal p-5 sm:p-6">
-            <h3 className="flex items-center gap-2 text-lg font-bold">
-              <Lock size={20} aria-hidden /> Your data stays yours
-            </h3>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-fg-2 marker:text-fg-3">
-              <li>Only you can read or change your kitchen; the database enforces it with row-level security.</li>
-              <li>Scan photos are stored privately and deleted after 30 days.</li>
-              <li>Export your items and history as CSV, or delete your account and everything in it.</li>
-              <li>No ads and no third-party trackers.</li>
-            </ul>
-            <p className="mt-4 text-sm">
-              <Link to="/privacy" className="font-semibold underline underline-offset-2">
-                Read the Privacy Policy
-              </Link>
-            </p>
-          </div>
+      <section className="fl-band fl-band-tight" id="features" aria-labelledby="feat-title">
+        <div className="fl-wrap">
+          <h2 id="feat-title" className="fl-h2">
+            Four things it does while you're not looking.
+          </h2>
+          <Spotlights />
         </div>
-      </Section>
+      </section>
 
-      <Section id="faq" tint eyebrow="Questions" title="Frequently asked questions">
-        <div className="max-w-3xl space-y-3">
-          {FAQ.map((f) => (
-            <details key={f.q} className="card group scroll-reveal p-0">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 font-semibold [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <ChevronDown size={20} aria-hidden className="shrink-0 transition-transform group-open:rotate-180" />
-              </summary>
-              <p className="px-5 pb-4 text-fg-2">{f.a}</p>
-            </details>
-          ))}
+      <section className="fl-band fl-band-tight" id="calc" aria-labelledby="calc-title">
+        <div className="fl-wrap">
+          <h2 id="calc-title" className="fl-h2">
+            What does the back of your fridge cost?
+          </h2>
+          <p className="fl-lede mt-4">Move the sliders. The money is your own estimate; the weight is the global household average.</p>
+          <SavingsCalculator locale={locale} signedIn={signedIn} />
         </div>
-      </Section>
+      </section>
 
-      <section ref={finalRef} className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <div className="relative isolate overflow-clip rounded-[calc(var(--radius-card)*1.5)] bg-ink px-6 py-10 text-white sm:px-12 sm:py-14">
-          <div className="demo-drift pointer-events-none absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-lime/30 blur-3xl" aria-hidden />
-          <div className="demo-drift pointer-events-none absolute -bottom-28 left-10 -z-10 h-64 w-64 rounded-full bg-leaf/30 blur-3xl [animation-delay:-6s]" aria-hidden />
-          <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+      <Steps signedIn={signedIn} />
+
+      <More />
+
+      <Trust />
+
+      <Faq />
+
+      <section ref={finalRef} className="fl-band fl-band-tight" aria-labelledby="final-title">
+        <div className="fl-wrap">
+          <div className="fl-final-in">
             <div>
-              <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Your fridge, finally under control.</h2>
-              <p className="mt-3 max-w-xl text-lg text-white/80">Free, no ads, and ready in a minute. Scan your next grocery receipt and let FridgeWise do the remembering.</p>
+              <h2 id="final-title">Close the door. FridgeWise remembers.</h2>
+              <p className="fl-lede mt-4">Free, no ads, ready in a minute.</p>
+              <div className="fl-hero-cta">
+                <Cta signedIn={signedIn} label="Create your free account" />
+                <Link to="/guide" className="fl-btn">
+                  Read the guide
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link to={signedIn ? '/' : '/signup'} className="btn group min-h-12 bg-lime px-6 text-base text-ink hover:brightness-95">
-                {signedIn ? 'Open your kitchen' : 'Create your free account'}
-                <ArrowRight size={18} aria-hidden className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a href="#demo" className="btn min-h-12 border border-white/40 px-5 text-base text-white hover:bg-white/10">
-                Play with the demo
-              </a>
+            <div className="fl-closing" aria-hidden>
+              <div className="fl-door2" />
             </div>
           </div>
         </div>

@@ -19,6 +19,8 @@ interface RowProps {
   batchTotal?: number;
 }
 
+// Rows sit in the dashboard's shelf columns (container-type: inline-size), so their layout follows
+// the column's width (@md: is 28rem) rather than the window's.
 export function ItemRow({ item, today, reminderDaysBefore, locale, onUsed, onTossed, busy, compact, batchTotal = 1 }: RowProps) {
   const status = freshness(item.expiration_date, today, reminderDaysBefore);
   const Icon = CATEGORY_ICON[item.category];
@@ -26,7 +28,7 @@ export function ItemRow({ item, today, reminderDaysBefore, locale, onUsed, onTos
   const phrase = expiryPhrase(item.expiration_date, today);
 
   return (
-    <li className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
+    <li className="flex items-center gap-3 px-3 py-2.5 @md:px-4">
       <Link to={`/item/${item.id}`} className="flex min-w-0 flex-1 items-center gap-3 rounded-xl py-1 focus-visible:outline-offset-4">
         {!compact && (
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tint text-fg-2" aria-hidden>
@@ -41,10 +43,10 @@ export function ItemRow({ item, today, reminderDaysBefore, locale, onUsed, onTos
             {item.user_locked_fields.length > 0 && <Lock size={13} className="shrink-0 text-fg-2" aria-label="Has fields you set" />}
           </span>
           <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-fg-2">
-            <span className="sm:hidden">
+            <span className="@md:hidden">
               <FreshnessBadge status={status}>{phrase}</FreshnessBadge>
             </span>
-            {!compact && item.brand && <span className="hidden truncate sm:inline">{item.brand}</span>}
+            {!compact && item.brand && <span className="hidden truncate @md:inline">{item.brand}</span>}
             <span>{formatQuantity(item.quantity, item.unit)}</span>
             <span className="inline-flex items-center gap-1">
               <LocIcon size={14} aria-hidden />
@@ -54,7 +56,7 @@ export function ItemRow({ item, today, reminderDaysBefore, locale, onUsed, onTos
             {!compact && batchTotal > 1 && <span>1 of {batchTotal} batches</span>}
           </span>
         </span>
-        <span className="hidden shrink-0 text-right sm:block">
+        <span className="hidden shrink-0 text-right @md:block">
           <FreshnessBadge status={status}>{phrase}</FreshnessBadge>
           {item.expiration_date && <span className="mt-1 block text-xs text-fg-2">{formatDate(item.expiration_date, locale)}</span>}
         </span>
@@ -98,7 +100,7 @@ export function ItemGroup({ items, batchTotal = items.length, ...rest }: Omit<Ro
   const Icon = CATEGORY_ICON[first.category];
   return (
     <li className="py-1">
-      <div className="flex items-center gap-3 px-3 pt-2 sm:px-4">
+      <div className="flex items-center gap-3 px-3 pt-2 @md:px-4">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tint text-fg-2" aria-hidden>
           <Icon size={20} />
         </span>
@@ -107,7 +109,7 @@ export function ItemGroup({ items, batchTotal = items.length, ...rest }: Omit<Ro
           {items.length} batches{batchTotal > items.length ? ` (${batchTotal} in total)` : ''}
         </span>
       </div>
-      <ul className="ml-[3.25rem] sm:ml-[3.75rem]">
+      <ul className="ml-[3.25rem] @md:ml-[3.75rem]">
         {items.map((it) => (
           <ItemRow key={it.id} item={it} {...rest} compact />
         ))}

@@ -68,6 +68,33 @@
 }
 
 /*
+ * The default theme (Match device, Light, Dark) uses the Fridge Light palette: the cold white of a lit
+ * fridge by day, the night kitchen by dark. :where() keeps these as weak as the rules above, so the
+ * accent, contrast and color-theme options below still override them. Checked with the same script:
+ * light fg-2 7.9:1 and fg-3 5.6:1 on the page (5.1:1 on tint); dark fg-2 9.1:1, fg-3 5.9:1 on tint.
+ */
+:root:where(:not([data-theme])) {
+  --fw-bg: #f4f9f6;
+  --fw-surface: #ffffff;
+  --fw-tint: rgb(7 13 9 / 0.045);
+  --fw-line: rgb(7 13 9 / 0.16);
+  --fw-fg: #070d09;
+  --fw-fg-2: #44504a;
+  --fw-fg-3: #5a665f;
+  --fw-focus: #070d09;
+}
+:root.dark:where(:not([data-theme])) {
+  --fw-bg: #070d09;
+  --fw-surface: #0d1611;
+  --fw-tint: rgb(235 246 240 / 0.06);
+  --fw-line: rgb(235 246 240 / 0.17);
+  --fw-fg: #e9f1ec;
+  --fw-fg-2: rgb(233 241 236 / 0.74);
+  --fw-fg-3: rgb(233 241 236 / 0.6);
+  --fw-focus: #cbff4d;
+}
+
+/*
  * Color themes (Settings > Appearance), set as data-theme on <html> by lib/theme.ts. Each is a tint or
  * shade of the palette; dark ones also get the .dark class so dark: styles apply. Every text pair is at
  * least 4.5:1 on the page, cards and tinted areas, and focus rings 3:1 (checked with a script).

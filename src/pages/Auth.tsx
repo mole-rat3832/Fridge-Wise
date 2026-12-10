@@ -1,45 +1,78 @@
-import { Eye, EyeOff, MailCheck } from 'lucide-react';
+import { BellRing, Camera, Eye, EyeOff, MailCheck, Undo2 } from 'lucide-react';
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Logo } from '../components/AppShell';
+import { FlBrand } from '../components/PublicLayout';
 import { Captcha, captchaEnabled, type CaptchaHandle } from '../components/Captcha';
 import { ErrorNote, Spinner } from '../components/ui';
 import { browserTimeZone } from '../lib/dates';
 import { supabase } from '../lib/supabase';
 
-function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: ReactNode; footer?: ReactNode }) {
+/** Sign-in pages, Fridge Light style: a lit doorway on the left, a glass form on the right. */
+function AuthLayout({
+  title,
+  subtitle,
+  children,
+  footer,
+  tab,
+}: {
+  title: string;
+  subtitle?: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  /** Shows the Create account / Sign in switch, with this one selected. */
+  tab?: 'signup' | 'signin';
+}) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center px-4 py-10 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 flex justify-center">
-          <Link to="/" aria-label="FridgeWise home">
-            <Logo size={48} />
-          </Link>
+    <div className="fl fl-page fl-auth">
+      <div className="fl-auth-side">
+        <Link to="/" className="fl-brand" aria-label="FridgeWise home">
+          <FlBrand />
+        </Link>
+        <div>
+          <p className="relative text-[clamp(2.25rem,1rem+4vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]" aria-hidden>
+            The light's on. Come in.
+          </p>
+          <p className="fl-lede">One minute to set up. Free, no ads, no card.</p>
         </div>
-        <div className="card p-6 shadow-sm">
-          <h1 className="text-xl font-bold">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-fg-2">{subtitle}</p>}
-          <div className="mt-5">{children}</div>
-        </div>
-        {footer && <div className="mt-5 text-center text-sm text-fg-2">{footer}</div>}
-        <p className="mt-4 text-center text-sm text-fg-2">
-          <Link to="/" className="underline underline-offset-2 hover:text-fg">
-            What is FridgeWise?
-          </Link>
-          <span aria-hidden> · </span>
-          <Link to="/guide" className="underline underline-offset-2 hover:text-fg">
-            How to use it
-          </Link>
-          <span aria-hidden> · </span>
-          <Link to="/privacy" className="underline underline-offset-2 hover:text-fg">
-            Privacy
-          </Link>
-          <span aria-hidden> · </span>
-          <Link to="/terms" className="underline underline-offset-2 hover:text-fg">
-            Terms
-          </Link>
-        </p>
+        <ul className="fl-auth-list">
+          <li className="fl-glass">
+            <Camera size={20} aria-hidden /> 40 receipt scans a day
+          </li>
+          <li className="fl-glass">
+            <BellRing size={20} aria-hidden /> One reminder at 8:00 AM, your time
+          </li>
+          <li className="fl-glass">
+            <Undo2 size={20} aria-hidden /> Undo anything, AI or yours
+          </li>
+        </ul>
       </div>
+      <main className="fl-auth-main">
+        <div className="w-full max-w-md">
+          <div className="fl-auth-card fl-glass">
+            {tab && (
+              <nav className="fl-seg" aria-label="Account">
+                <Link to="/signup" aria-current={tab === 'signup' ? 'page' : undefined}>
+                  Create account
+                </Link>
+                <Link to="/signin" aria-current={tab === 'signin' ? 'page' : undefined}>
+                  Sign in
+                </Link>
+              </nav>
+            )}
+            <h1 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">{title}</h1>
+            {subtitle && <p className="mt-1 text-fg-2">{subtitle}</p>}
+            <div className="mt-6">{children}</div>
+          </div>
+          {footer && <div className="mt-5 text-center text-sm text-fg-2">{footer}</div>}
+          <p className="fl-auth-links mt-4 justify-center">
+            <Link to="/">What is FridgeWise?</Link>
+            <Link to="/guide">How to use it</Link>
+            <Link to="/legal">Legal</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+          </p>
+        </div>
+      </main>
     </div>
   );
 }
@@ -110,6 +143,7 @@ export function SignIn() {
     <AuthLayout
       title="Welcome back"
       subtitle="Sign in to see what's in your kitchen."
+      tab="signin"
       footer={
         <>
           New here?{' '}
@@ -200,6 +234,7 @@ export function SignUp() {
     <AuthLayout
       title="Create your account"
       subtitle="Track your food, get reminders, and waste less."
+      tab="signup"
       footer={
         <>
           Already have an account?{' '}
@@ -247,7 +282,11 @@ export function SignUp() {
           <Link to="/privacy" className="font-semibold text-fg underline underline-offset-2">
             Privacy Policy
           </Link>
-          . You must be 13 or older.
+          . You must be 13 or older. All three are summed up on the{' '}
+          <Link to="/legal" className="font-semibold text-fg underline underline-offset-2">
+            legal overview
+          </Link>
+          .
         </p>
       </form>
     </AuthLayout>

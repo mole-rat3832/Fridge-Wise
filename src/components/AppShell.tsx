@@ -118,7 +118,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh lg:flex">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-tint px-4 py-5 lg:flex">
+      <aside className="fl-app-side sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-tint px-4 py-5 lg:flex">
         <Link to="/" className="mb-6 px-2">
           <Logo />
         </Link>
@@ -177,7 +177,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <KitchenSwitcher variant="bar" />
         </header>
 
-        <main className="mx-auto w-full max-w-6xl px-4 py-5 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] mb-nav sm:px-6 lg:mb-0 lg:px-10 lg:py-8">
+        <main className="fl-app-main relative isolate mx-auto w-full max-w-6xl px-4 py-5 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] mb-nav sm:px-6 lg:mb-0 lg:px-10 lg:py-8">
           {/* Keyed by path so each page fades in when you navigate. */}
           <div key={pathname} className="animate-page-in">
             {children}

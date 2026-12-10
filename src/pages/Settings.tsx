@@ -25,7 +25,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTour } from '../components/Tour';
 import { UsageMeter } from '../components/UsageMeter';
 import { ErrorNote, PageHeader, Sheet, Spinner, Toggle } from '../components/ui';
@@ -90,9 +90,9 @@ function ThemeSwatch({ theme }: { theme: (typeof THEMES)[number] }) {
   );
 }
 
-function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+function Section({ icon, title, children, id }: { icon: ReactNode; title: string; children: ReactNode; id?: string }) {
   return (
-    <section className="card p-4 sm:p-6">
+    <section id={id} className="card scroll-mt-24 p-4 sm:p-6">
       <h2 className="mb-4 flex items-center gap-2 text-lg font-bold">
         {icon}
         {title}
@@ -108,7 +108,12 @@ export function Settings() {
   const { households, invites } = useKitchen();
   const toast = useToast();
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const online = useOnline();
+  // The legal overview links straight to #your-data and #account.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+  }, [hash]);
   const [name, setName] = useState(profile?.display_name ?? '');
   const [household, setHousehold] = useState(String(profile?.household_size ?? 1));
   const [look, setLook] = useState<Appearance>(getAppearance());
@@ -561,7 +566,7 @@ export function Settings() {
         </p>
       </Section>
 
-      <Section icon={<Database size={20} aria-hidden />} title="Your data">
+      <Section id="your-data" icon={<Database size={20} aria-hidden />} title="Your data">
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-secondary" onClick={() => void exportItems()} disabled={busy !== null || !online}>
             {busy === 'export-items' ? <Spinner /> : <Download size={18} aria-hidden data-anim="drop" />} Export items (CSV)
@@ -586,7 +591,7 @@ export function Settings() {
         )}
       </Section>
 
-      <Section icon={<UserRound size={20} aria-hidden />} title="Account">
+      <Section id="account" icon={<UserRound size={20} aria-hidden />} title="Account">
         <p className="text-sm text-fg-2 [overflow-wrap:anywhere]">Signed in as {user?.email}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn btn-secondary" onClick={() => void signOut()}>

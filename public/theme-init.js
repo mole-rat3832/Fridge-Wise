@@ -28,7 +28,7 @@
     for (var k in ok) {
       if (ok[k].indexOf(a[k]) !== -1) root.setAttribute('data-' + k, a[k]);
     }
-    var toolbar = { light: '#ffffff', dark: '#0f110f', grey: '#eceeef', graphite: '#232526', green: '#e9f3eb', forest: '#0b1a10', mono: '#ffffff' }[t];
+    var toolbar = { light: '#f4f9f6', dark: '#070d09', grey: '#eceeef', graphite: '#232526', green: '#e9f3eb', forest: '#0b1a10', mono: '#ffffff' }[t];
     if (toolbar) {
       var metas = document.querySelectorAll('meta[name="theme-color"]');
       for (var i = 0; i < metas.length; i++) {

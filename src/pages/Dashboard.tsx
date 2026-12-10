@@ -1,5 +1,5 @@
 import { ClipboardCheck, Hand, Mail, Plus, Receipt, Refrigerator, ScanLine, Search, Sparkles, Users } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CommandBar } from '../components/CommandBar';
 import { ItemGroup } from '../components/ItemRow';
@@ -25,10 +25,11 @@ const SECTION_HELP: Record<Freshness, string> = {
   green: 'Plenty of time',
 };
 
-const SECTION_ACCENT: Record<Freshness, string> = {
-  red: 'border-l-expired',
-  yellow: 'border-l-lime',
-  green: 'border-l-sprout',
+// The lit edge of each shelf column and stat tile.
+const SECTION_COLOR: Record<Freshness, string> = {
+  red: 'var(--color-expired)',
+  yellow: 'var(--color-lime)',
+  green: 'var(--color-sprout)',
 };
 
 function groupByName(items: FoodItem[]): FoodItem[][] {
@@ -151,14 +152,7 @@ export function Dashboard() {
                 Shared kitchen · you and {others} {others === 1 ? 'other person' : 'others'} see the same list
               </span>
             )}
-            {items.length === 0 && !loading ? (
-              <span data-tour="summary">Add food to start tracking it.</span>
-            ) : (
-              <span data-tour="summary">
-                <strong className="text-fg">{counts.red}</strong> to use today · <strong className="text-fg">{counts.yellow}</strong> soon ·{' '}
-                <strong className="text-fg">{counts.green}</strong> fresh
-              </span>
-            )}
+            {items.length === 0 && !loading && <span data-tour="summary">Add food to start tracking it.</span>}
           </>
         }
         actions={
@@ -172,6 +166,23 @@ export function Dashboard() {
           </>
         }
       />
+
+      {!(items.length === 0 && !loading) && (
+        <ul className="fl-stats" data-tour="summary" aria-label="Your kitchen at a glance">
+          {(
+            [
+              [counts.red, 'to use today', SECTION_COLOR.red],
+              [counts.yellow, 'to use soon', SECTION_COLOR.yellow],
+              [counts.green, 'fresh', SECTION_COLOR.green],
+              [items.length, items.length === 1 ? 'item in the kitchen' : 'items in the kitchen', undefined],
+            ] as const
+          ).map(([n, label, c]) => (
+            <li key={label} className="fl-stat" style={c ? ({ '--c': c } as CSSProperties) : undefined}>
+              <b>{n}</b> <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {cachedAt && (
         <p className="rounded-xl bg-tint px-3 py-2 text-sm text-fg-2">Showing your list as of {formatDateTime(cachedAt, locale, timeZone)}.</p>
@@ -275,47 +286,47 @@ export function Dashboard() {
             <p className="py-8 text-center text-fg-2">No items match these filters.</p>
           )}
 
-          <div className="space-y-5">
-            {sections.map(({ status, groups, count }, index) =>
-              count === 0 ? null : (
-                <section
-                  key={status}
-                  ref={status === 'yellow' ? soonRef : undefined}
-                  aria-labelledby={`section-${status}`}
-                  className={`card overflow-hidden border-l-4 animate-rise ${SECTION_ACCENT[status]}`}
-                  style={{ animationDelay: `${index * 90}ms` }}
-                >
-                  <header
-                    className="flex items-baseline justify-between gap-2 border-b border-line px-4 py-3"
-                    data-tour={status === firstSection ? 'lists' : undefined}
+          {/* Lit shelf columns: side by side when the list area is wide, stacked below that. */}
+          <div className="fl-shelves-wrap">
+            <div className="fl-shelves cols" style={{ '--cols': sections.filter((x) => x.count > 0).length } as CSSProperties}>
+              {sections.map(({ status, groups, count }, index) =>
+                count === 0 ? null : (
+                  <section
+                    key={status}
+                    ref={status === 'yellow' ? soonRef : undefined}
+                    aria-labelledby={`section-${status}`}
+                    className="fl-shelfcol animate-rise"
+                    style={{ animationDelay: `${index * 90}ms`, '--c': SECTION_COLOR[status] } as CSSProperties}
                   >
-                    <h2 id={`section-${status}`} className="flex items-center gap-2 text-lg font-bold">
-                      {(() => {
-                        const Icon = FRESHNESS_ICON[status];
-                        return <Icon size={20} aria-hidden data-anim={status === 'red' ? 'ring-loop' : undefined} />;
-                      })()}
-                      {FRESHNESS_LABEL[status]} <span className="font-semibold text-fg-2">({count})</span>
-                    </h2>
-                    <p className="hidden text-sm text-fg-2 sm:block">{SECTION_HELP[status]}</p>
-                  </header>
-                  <ul className="divide-y divide-line">
-                    {groups.map((g) => (
-                      <ItemGroup
-                        key={g[0].id}
-                        items={g}
-                        batchTotal={batchCounts.get(g[0].name.trim().toLowerCase()) ?? g.length}
-                        today={today}
-                        reminderDaysBefore={rdb}
-                        locale={locale}
-                        busy={busyId !== null || !online}
-                        onUsed={(it) => void quick(it, 'used')}
-                        onTossed={(it) => void quick(it, 'tossed')}
-                      />
-                    ))}
-                  </ul>
-                </section>
-              ),
-            )}
+                    <header className="border-b border-line px-4 pb-3 pt-4" data-tour={status === firstSection ? 'lists' : undefined}>
+                      <h2 id={`section-${status}`} className="fl-display flex items-center gap-2 text-lg font-bold">
+                        {(() => {
+                          const Icon = FRESHNESS_ICON[status];
+                          return <Icon size={20} aria-hidden data-anim={status === 'red' ? 'ring-loop' : undefined} />;
+                        })()}
+                        {FRESHNESS_LABEL[status]} <span className="n ml-auto">{count}</span>
+                      </h2>
+                      <p className="mt-0.5 text-sm text-fg-2">{SECTION_HELP[status]}</p>
+                    </header>
+                    <ul className="divide-y divide-line">
+                      {groups.map((g) => (
+                        <ItemGroup
+                          key={g[0].id}
+                          items={g}
+                          batchTotal={batchCounts.get(g[0].name.trim().toLowerCase()) ?? g.length}
+                          today={today}
+                          reminderDaysBefore={rdb}
+                          locale={locale}
+                          busy={busyId !== null || !online}
+                          onUsed={(it) => void quick(it, 'used')}
+                          onTossed={(it) => void quick(it, 'tossed')}
+                        />
+                      ))}
+                    </ul>
+                  </section>
+                ),
+              )}
+            </div>
           </div>
         </>
       )}
